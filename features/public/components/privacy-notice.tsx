@@ -42,6 +42,27 @@ export function PrivacyNotice() {
         prayer session, why, and what you can ask us to do with it.
       </p>
 
+      <section aria-labelledby="purpose-title" className="flex flex-col gap-3 rounded-2xl border border-sand bg-white p-6">
+        <h2 id="purpose-title" className="font-heading text-[24px] leading-tight font-medium">
+          Purpose of this platform
+        </h2>
+        <p>
+          This platform is provided by {MINISTRY.name} solely for the purpose of enabling members of the public to
+          request and arrange prayer sessions online. It is not operated for any commercial purpose.
+        </p>
+        <p>
+          {MINISTRY.name} does not, and will not, sell, rent, trade, license or otherwise disclose personal information
+          to any third party in exchange for payment or any other consideration, and does not engage in the collection,
+          purchase or sale of personal data for any unlawful purpose. Personal information submitted through this
+          platform is collected and used only for the purposes set out in this notice and in accordance with applicable
+          law.
+        </p>
+        <p>
+          By using this platform to book a prayer session, you acknowledge that the information you provide will be used
+          solely for arranging and providing that session, as described below.
+        </p>
+      </section>
+
       <Section title="What we collect">
         <ul className="flex list-disc flex-col gap-1.5 pl-6">
           <li>Your name, email address and phone number.</li>

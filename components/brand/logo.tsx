@@ -21,12 +21,13 @@ export function LeafIcon({ className }: { className?: string }) {
   )
 }
 
+/** The leaf in a thin outlined frame: no fill, so it stays light on any background. */
 export function LogoMark({ className, tone = "solid" }: { className?: string; tone?: "solid" | "glass" }) {
   return (
     <span
       className={cn(
-        "flex size-10 shrink-0 items-center justify-center rounded-xl text-white",
-        tone === "solid" ? "bg-primary-strong" : "bg-white/12",
+        "flex size-10 shrink-0 items-center justify-center rounded-xl border-[1.5px]",
+        tone === "solid" ? "border-primary/45 text-primary" : "border-white/45 text-white",
         className
       )}
     >

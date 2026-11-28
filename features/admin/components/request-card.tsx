@@ -49,14 +49,14 @@ export function RequestCard({ booking, now }: { booking: AdminBooking; now: Date
               </ToneBadge>
             )}
           </div>
-          <p className="mt-0.5 text-sm text-[#44564f]">
+          <p className="mt-0.5 text-sm text-[#405468]">
             {fmt.dateShort(booking.slotStart)} · {fmt.time(booking.slotStart)} · {visits}
           </p>
           <ContactLinks person={booking.visitor} className="mt-1.5" />
         </div>
       </div>
 
-      <blockquote className="mt-3.5 rounded-2xl bg-[#f5f8f6] px-4 py-3 font-heading text-[17px] leading-relaxed text-[#26392f]">
+      <blockquote className="mt-3.5 rounded-2xl bg-[#f4f8fc] px-4 py-3 font-heading text-[17px] leading-relaxed text-[#22364b]">
         {booking.prayerPoints}
       </blockquote>
 

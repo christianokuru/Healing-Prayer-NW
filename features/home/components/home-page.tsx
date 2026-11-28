@@ -3,6 +3,7 @@ import {
   CarryingSection,
   ClosingInvitation,
   ExpectSection,
+  FactsStrip,
   SafePlaceSection,
   ScriptureBand,
   ScriptureTrio,
@@ -12,14 +13,16 @@ import {
 /**
  * The public welcome: speaks to what people carry, explains gently what
  * happens and why it's safe, and invites them to book. Scripture throughout.
+ * Pale blue and white sections alternate; gold is kept for small accents.
  */
 export function HomePage() {
   return (
     <>
       <Hero />
+      <FactsStrip />
       <CarryingSection />
-      <ScriptureBand />
       <ExpectSection />
+      <ScriptureBand />
       <SafePlaceSection />
       <ScriptureTrio />
       <VisitSection />

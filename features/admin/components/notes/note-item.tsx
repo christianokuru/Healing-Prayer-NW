@@ -40,7 +40,7 @@ export function NoteItem({ note, hidePerson }: NoteItemProps) {
           </Link>
         )}
       </div>
-      <p className="mt-2 text-base leading-relaxed whitespace-pre-line text-[#26392f]">{note.body}</p>
+      <p className="mt-2 text-base leading-relaxed whitespace-pre-line text-[#22364b]">{note.body}</p>
       <div className="mt-3 flex gap-1">
         <Button variant="ghost" size="sm" className="-ml-3" onClick={() => setDialog("edit")}>
           <PencilIcon aria-hidden="true" /> Edit

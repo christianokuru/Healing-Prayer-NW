@@ -11,7 +11,7 @@ export function DemoAccounts({ onPick }: { onPick: (email: string, password: str
   const { admin } = demoTools
   return (
     <div className="mt-8 rounded-2xl border border-dashed border-input bg-card/60 p-4">
-      <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#3f524b]">
+      <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#3a4f66]">
         <FlaskConicalIcon className="size-4" aria-hidden="true" />
         Demo mode
       </p>

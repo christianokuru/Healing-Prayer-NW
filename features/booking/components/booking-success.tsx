@@ -25,10 +25,10 @@ export function BookingSuccess({ result }: { result: CreatedBooking }) {
         <CheckIcon className="size-9" strokeWidth={2.4} aria-hidden="true" />
       </span>
       <h1 className="font-heading text-[32px] leading-tight font-medium md:text-[38px]">Your request has been sent</h1>
-      <p className="mx-auto mt-3 max-w-md text-[17px] text-[#44564f]">
+      <p className="mx-auto mt-3 max-w-md text-[17px] text-[#405468]">
         {fmt.dateLong(booking.slotStart)} at {fmt.time(booking.slotStart)} is held for you, {booking.fullName.split(" ")[0]}.
       </p>
-      <p className="mx-auto mt-4 flex max-w-md items-start justify-center gap-2 rounded-2xl bg-surface-muted px-4 py-3 text-left text-[15px] text-[#3f524b]">
+      <p className="mx-auto mt-4 flex max-w-md items-start justify-center gap-2 rounded-2xl bg-surface-muted px-4 py-3 text-left text-[15px] text-[#3a4f66]">
         <MailIcon className="mt-0.5 size-[18px] shrink-0" aria-hidden="true" />
         <span>
           We&apos;ve emailed <strong className="text-foreground">{booking.email}</strong> with a link to view or cancel

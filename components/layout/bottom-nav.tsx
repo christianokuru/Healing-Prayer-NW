@@ -28,7 +28,7 @@ export function BottomNav({ items, className, label }: { items: NavItem[]; class
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "relative flex h-16 flex-col items-center justify-center gap-1 text-[11.5px] font-medium transition-colors",
-                  active ? "text-primary-strong" : "text-[#55675f] hover:text-foreground"
+                  active ? "text-primary-strong" : "text-[#526579] hover:text-foreground"
                 )}
               >
                 <span

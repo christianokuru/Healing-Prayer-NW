@@ -126,7 +126,7 @@ export function BookingWizard() {
 
       <Surface className="p-5 md:p-8">
         <h2 className="text-[22px] font-semibold">{heading.title}</h2>
-        <p className="mt-1 mb-6 text-base text-[#4a5d56]">
+        <p className="mt-1 mb-6 text-base text-[#46596d]">
           {state.step === "time" && state.date ? `${keyLabel(state.date)} · ${heading.sub}` : heading.sub}
         </p>
 

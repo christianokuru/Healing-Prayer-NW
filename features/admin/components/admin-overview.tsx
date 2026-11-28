@@ -114,7 +114,7 @@ export function AdminOverview() {
                       key={r.start}
                       className={cn(
                         "h-1.5 flex-1 rounded-full",
-                        r.state === "confirmed" ? "bg-primary" : r.state === "pending" ? "bg-warning" : "bg-[#dce4e0]"
+                        r.state === "confirmed" ? "bg-primary" : r.state === "pending" ? "bg-warning" : "bg-[#dbe5f0]"
                       )}
                     />
                   ))}
@@ -136,7 +136,7 @@ export function AdminOverview() {
               value={month.count}
               unit={`of ${month.capacity} slots`}
               footer={
-                <span className="block h-1.5 overflow-hidden rounded-full bg-[#e3eae6]">
+                <span className="block h-1.5 overflow-hidden rounded-full bg-[#e1e9f2]">
                   <span
                     className="block h-full rounded-full bg-primary"
                     style={{ width: `${month.capacity ? Math.min(100, (month.count / month.capacity) * 100) : 0}%` }}
@@ -187,7 +187,7 @@ export function AdminOverview() {
             {bookings.isPending ? (
               <ListSkeleton rows={2} />
             ) : isBlocked ? (
-              <p className="rounded-xl bg-surface-muted px-4 py-3 text-[15px] text-[#3f524b]">You cancelled this Thursday.</p>
+              <p className="rounded-xl bg-surface-muted px-4 py-3 text-[15px] text-[#3a4f66]">You cancelled this Thursday.</p>
             ) : (
               <DaySchedule rows={rows} now={now} />
             )}

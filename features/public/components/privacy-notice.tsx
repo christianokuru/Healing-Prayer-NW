@@ -23,7 +23,7 @@ const contact = (
  */
 export function PrivacyNotice() {
   return (
-    <article className="mx-auto flex max-w-2xl animate-rise flex-col gap-8 text-[17px] leading-relaxed text-[#2c3f38]">
+    <article className="mx-auto flex max-w-2xl animate-rise flex-col gap-8 text-[17px] leading-relaxed text-[#263a50]">
       <header>
         <h1 className="font-heading text-[34px] leading-tight font-medium md:text-[40px]">Privacy notice</h1>
         <p className="mt-2 text-base text-muted-foreground">

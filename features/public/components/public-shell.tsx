@@ -21,7 +21,7 @@ export function PublicContainer({ children, className }: { children: ReactNode; 
 export function PublicShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col bg-cream">
-      <header className="sticky top-0 z-30 border-b border-sand bg-cream/90 pt-safe backdrop-blur-xl">
+      <header className="sticky top-0 z-30 border-b border-sand bg-white/90 pt-safe backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 md:h-[76px] md:px-8">
           <Logo href="/" />
           <nav aria-label="Main" className="flex items-center gap-1">
@@ -29,7 +29,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className="hidden h-11 items-center rounded-xl px-3.5 text-[15px] font-medium text-[#3f524b] transition-colors hover:bg-sand lg:flex"
+                className="hidden h-11 items-center rounded-xl px-3.5 text-[15px] font-medium text-[#3a4f66] transition-colors hover:bg-primary-soft hover:text-primary-strong lg:flex"
               >
                 {item.label}
               </Link>
@@ -37,7 +37,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
             <Button
               nativeButton={false}
               render={<Link href="/book" />}
-              className="ml-2 bg-rose text-white hover:bg-rose-strong"
+              className="ml-2"
             >
               <span className="sm:hidden">Book</span>
               <span className="hidden sm:inline">Book a session</span>
@@ -50,16 +50,16 @@ export function PublicShell({ children }: { children: ReactNode }) {
         {children}
       </main>
 
-      <footer className="border-t border-sand bg-[#f7f0e6] pb-safe">
+      <footer className="border-t border-sand bg-white pb-safe">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-[1.3fr_1fr_1fr] md:px-8">
           <div>
             <Logo href="/" />
-            <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-[#44564f]">
+            <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-[#405468]">
               Free healing prayer every {SCHEDULE.weekdayName} evening at {MINISTRY.location.name}, Calgary. All are
               welcome.
             </p>
           </div>
-          <div className="text-[15px] text-[#44564f]">
+          <div className="text-[15px] text-[#405468]">
             <h2 className="mb-3 font-heading text-lg font-medium text-foreground">Visit</h2>
             <p>
               {MINISTRY.location.name}
@@ -72,13 +72,13 @@ export function PublicShell({ children }: { children: ReactNode }) {
               {SCHEDULE.weekdayName}s, {SCHEDULE.hoursLabel}
             </p>
           </div>
-          <div className="text-[15px] text-[#44564f]">
+          <div className="text-[15px] text-[#405468]">
             <h2 className="mb-3 font-heading text-lg font-medium text-foreground">Get in touch</h2>
             <a href={`mailto:${MINISTRY.contactEmail}`} className="font-semibold text-primary-strong underline">
               {MINISTRY.contactEmail}
             </a>
             <nav aria-label="Footer" className="mt-4 flex flex-col gap-2">
-              <Link href="/book" className="font-semibold text-rose-strong hover:underline">
+              <Link href="/book" className="font-semibold text-primary hover:underline">
                 Book a prayer session
               </Link>
               <Link href="/privacy" className="hover:underline">

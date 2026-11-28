@@ -46,8 +46,8 @@ export function DayPicker({ days, selected, onSelect }: DayPickerProps) {
               isSelected
                 ? "border-2 border-primary bg-primary-soft text-primary-strong"
                 : disabled
-                  ? "cursor-not-allowed border-dashed border-[#c5d1cb] bg-surface-muted text-[#4a5a54]"
-                  : "border-input bg-card hover:border-primary hover:shadow-[0_4px_14px_rgba(18,35,30,0.08)]"
+                  ? "cursor-not-allowed border-dashed border-[#c3d3e6] bg-surface-muted text-[#475a6e]"
+                  : "border-input bg-card hover:border-primary hover:shadow-[0_4px_14px_rgba(15,34,54,0.08)]"
             )}
           >
             <span className="text-xs font-semibold tracking-[0.06em] uppercase">
@@ -57,12 +57,12 @@ export function DayPicker({ days, selected, onSelect }: DayPickerProps) {
             <span
               className={cn(
                 "mt-auto text-sm font-semibold",
-                d.tone === "open" ? "text-primary-strong" : "text-[#4a5a54]"
+                d.tone === "open" ? "text-primary-strong" : "text-[#475a6e]"
               )}
             >
               {d.note}
             </span>
-            <span className="text-[13px] text-[#55675f]">{d.sub}</span>
+            <span className="text-[13px] text-[#526579]">{d.sub}</span>
           </button>
         )
       })}

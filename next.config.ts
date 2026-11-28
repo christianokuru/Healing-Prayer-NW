@@ -37,11 +37,6 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
-  images: {
-    // Free photos from Unsplash (Unsplash License), loaded from their CDN as Unsplash asks.
-    // Only plain photo paths: no query strings, so the optimiser can't be pointed at other URLs.
-    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com", pathname: "/photo-**", search: "" }],
-  },
   turbopack: {
     // Live builds use the FastAPI adapter, so no demo data or demo logins are bundled.
     resolveAlias: isLiveApi ? { "@/lib/api/adapter": "./lib/api/adapter/live.ts" } : {},

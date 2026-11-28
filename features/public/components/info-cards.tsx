@@ -22,7 +22,7 @@ export function HowItWorksCard() {
             </span>
             <span>
               <strong className="block font-semibold">{s.title}</strong>
-              <span className="text-sm text-[#4a5d56]">{s.body}</span>
+              <span className="text-sm text-[#46596d]">{s.body}</span>
             </span>
           </li>
         ))}
@@ -50,12 +50,12 @@ export function LocationCard() {
       </div>
       <div className="p-5">
         <h2 className="text-[17px] font-semibold">Where we meet</h2>
-        <p className="mt-1 text-[15px] text-[#44564f]">
+        <p className="mt-1 text-[15px] text-[#405468]">
           {location.name}
           <br />
           {location.street}, {location.city}
         </p>
-        <p className="mt-3 flex items-center gap-2 text-sm text-[#44564f]">
+        <p className="mt-3 flex items-center gap-2 text-sm text-[#405468]">
           <ClockIcon className="size-4" aria-hidden="true" />
           {SCHEDULE.weekdayName}s, {SCHEDULE.hoursLabel}
         </p>

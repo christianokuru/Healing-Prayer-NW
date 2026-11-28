@@ -5,7 +5,7 @@ import { fmt } from "@/lib/domain/time"
 const TONES = {
   primary: "bg-primary-soft text-primary-strong",
   warning: "bg-warning-soft text-warning-foreground",
-  neutral: "bg-surface-muted text-[#3f524b]",
+  neutral: "bg-surface-muted text-[#3a4f66]",
   info: "bg-info-soft text-info-foreground",
 }
 

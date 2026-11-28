@@ -26,7 +26,7 @@ function MonthlyBars({ monthly }: { monthly: AnalyticsSummary["monthly"] }) {
           <div key={m.month} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1.5">
             <span className="text-sm font-semibold tabular">{m.held}</span>
             <div
-              className="flex w-full max-w-14 items-end overflow-hidden rounded-[10px] bg-[#edf2ef]"
+              className="flex w-full max-w-14 items-end overflow-hidden rounded-[10px] bg-[#ecf2f8]"
               style={{ height: `${(m.capacity / maxCap) * 78}%` }}
             >
               <div
@@ -64,18 +64,18 @@ function AttendanceBars({ a }: { a: AnalyticsSummary }) {
             <li key={r.label}>
               <div className="mb-1.5 flex justify-between text-sm">
                 <span className="font-medium">{r.label}</span>
-                <span className="text-[#3f524b] tabular">
+                <span className="text-[#3a4f66] tabular">
                   {r.count} · {pct}%
                 </span>
               </div>
-              <div className="h-2.5 overflow-hidden rounded-full bg-[#edf2ef]">
+              <div className="h-2.5 overflow-hidden rounded-full bg-[#ecf2f8]">
                 <div className={cn("h-full rounded-full", r.bar)} style={{ width: `${pct}%` }} />
               </div>
             </li>
           )
         })}
       </ul>
-      <p className="mt-5 text-sm text-[#3f524b]">
+      <p className="mt-5 text-sm text-[#3a4f66]">
         {a.onlineSessions} of the sessions held {a.onlineSessions === 1 ? "was" : "were"} online by Zoom.
       </p>
     </>
@@ -93,7 +93,7 @@ export function AdminAnalytics() {
         title="Analytics"
         description={a?.rangeLabel ?? " "}
         actions={
-          <div role="group" aria-label="Period" className="inline-flex rounded-xl bg-[#e7edea] p-1">
+          <div role="group" aria-label="Period" className="inline-flex rounded-xl bg-[#e6edf5] p-1">
             {PERIODS.map((p) => (
               <button
                 key={p}
@@ -102,7 +102,7 @@ export function AdminAnalytics() {
                 onClick={() => setMonths(p)}
                 className={cn(
                   "h-9 rounded-lg px-3.5 text-sm font-semibold transition-colors",
-                  months === p ? "bg-card text-foreground shadow-sm" : "text-[#3f524b]"
+                  months === p ? "bg-card text-foreground shadow-sm" : "text-[#3a4f66]"
                 )}
               >
                 {p} months
@@ -158,7 +158,7 @@ export function AdminAnalytics() {
               <li key={p.id}>
                 <Link
                   href={`/admin/history?person=${p.id}`}
-                  className="flex items-center gap-3 rounded-2xl border border-border p-3.5 transition-[border-color,box-shadow] hover:border-primary hover:shadow-[0_4px_14px_rgba(18,35,30,0.08)]"
+                  className="flex items-center gap-3 rounded-2xl border border-border p-3.5 transition-[border-color,box-shadow] hover:border-primary hover:shadow-[0_4px_14px_rgba(15,34,54,0.08)]"
                 >
                   <InitialsAvatar name={p.fullName} />
                   <span className="min-w-0">

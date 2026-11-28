@@ -150,9 +150,9 @@ export function ManageBooking({ token }: { token: string }) {
         <p className="mt-1 text-lg font-semibold tabular">
           {fmt.timeRange(booking.slotStart)} <span className="font-normal text-muted-foreground">(Calgary time)</span>
         </p>
-        <SessionWhere mode={booking.mode} className="mt-4 flex items-start gap-2.5 text-base text-[#3f524b]" />
+        <SessionWhere mode={booking.mode} className="mt-4 flex items-start gap-2.5 text-base text-[#3a4f66]" />
 
-        <p className="mt-6 rounded-2xl bg-surface-muted px-4 py-3 text-base text-[#2c3f38]">
+        <p className="mt-6 rounded-2xl bg-surface-muted px-4 py-3 text-base text-[#263a50]">
           {lateCancelled
             ? "Thank you for letting us know you can't come. The prayer minister has been told."
             : STATUS_TEXT[status]}
@@ -174,7 +174,7 @@ export function ManageBooking({ token }: { token: string }) {
 
       <Surface className="mt-6">
         <h2 className="text-[17px] font-semibold">What you asked prayer for</h2>
-        <p className="mt-2 font-heading text-[17px] leading-relaxed whitespace-pre-line text-[#2c3f38]">
+        <p className="mt-2 font-heading text-[17px] leading-relaxed whitespace-pre-line text-[#263a50]">
           “{booking.prayerPoints}”
         </p>
         <p className="mt-4 text-sm text-muted-foreground">

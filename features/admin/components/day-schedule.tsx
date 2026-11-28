@@ -36,7 +36,7 @@ export function DaySchedule({ rows, now, detailed }: { rows: DaySlotRow[]; now: 
 
           {booking && detailed && (
             <div className="mt-2 pl-0 sm:pl-[80px]">
-              <p className="text-sm text-[#44564f]">“{booking.prayerPoints}”</p>
+              <p className="text-sm text-[#405468]">“{booking.prayerPoints}”</p>
               <ContactLinks person={booking.visitor} className="mt-1.5" />
               {booking.mode === "online" && booking.onlineReason && (
                 <p className="mt-1 text-sm text-info-foreground">Asked for Zoom: {booking.onlineReason}</p>

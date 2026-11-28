@@ -1,68 +1,104 @@
-import { ArrowRightIcon } from "lucide-react"
+import { ArrowRightIcon, CheckIcon, QuoteIcon } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 
 import { Button } from "@/components/ui/button"
-import { MINISTRY, SCHEDULE } from "@/lib/config/ministry"
+import { SCHEDULE } from "@/lib/config/ministry"
 
 import { PHOTOS } from "../photos"
 import { SCRIPTURE } from "../scripture"
-import { Verse } from "./verse"
+
+const REASSURANCES = ["Always free", "No account needed", "In person or by Zoom"]
 
 /** First thing anyone sees: a warm welcome, one clear invitation, and Matthew 11:28. */
 export function Hero() {
+  const verse = SCRIPTURE.welcome
   return (
-    <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
-      <Image
-        src={PHOTOS.hero.src}
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="-z-20 object-cover object-[center_65%]"
-      />
-      {/* A soft cream wash keeps the words easy to read over the morning light. */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(252,248,242,0.94)_0%,rgba(252,248,242,0.82)_42%,rgba(252,248,242,0.38)_78%,rgba(252,248,242,0.9)_100%)]"
-      />
-      <div className="mx-auto flex max-w-4xl flex-col items-center px-5 pt-14 pb-20 text-center md:pt-24 md:pb-28">
-        <p className="mb-5 rounded-full bg-white/70 px-4 py-1.5 text-sm font-semibold tracking-[0.08em] text-primary-strong uppercase backdrop-blur">
-          {MINISTRY.tagline}
-        </p>
-        <h1
-          id="hero-title"
-          className="font-heading text-[42px] leading-[1.05] font-medium tracking-[-0.02em] text-[#1d2b26] md:text-[68px]"
-        >
-          Come as you are, <em className="text-rose-strong">and be prayed for.</em>
-        </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#3d4d47] md:text-xl">
-          Free, 30-minute healing prayer sessions every {SCHEDULE.weekdayName} evening at {MINISTRY.location.name}. A
-          small, caring team will listen and pray with you, gently and in confidence.
-        </p>
-        <div className="mt-9 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
-          <Button
-            nativeButton={false}
-            render={<Link href="/book" />}
-            size="lg"
-            className="bg-rose px-8 text-white shadow-[0_10px_30px_-10px_rgba(142,58,66,0.6)] hover:bg-rose-strong"
+    <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-primary-soft/55">
+      {/* Soft light shapes behind the words: decoration only. */}
+      <div aria-hidden="true" className="absolute -top-40 -left-40 -z-10 size-[520px] rounded-full bg-white/70" />
+      <div aria-hidden="true" className="absolute -right-32 -bottom-48 -z-10 size-[460px] rounded-full bg-primary/[0.07]" />
+
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pt-12 pb-16 md:px-8 md:pt-20 md:pb-24 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
+        <div className="animate-rise">
+          <p className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-primary-strong ring-1 ring-sand">
+            <span aria-hidden="true" className="size-2 rounded-full bg-gold" />
+            Healing prayer · {SCHEDULE.weekdayName} evenings in Calgary
+          </p>
+          <h1
+            id="hero-title"
+            className="mt-6 font-heading text-[44px] leading-[1.04] font-medium tracking-[-0.02em] text-foreground md:text-[66px]"
           >
-            Book a prayer session <ArrowRightIcon aria-hidden="true" />
-          </Button>
-          <Button
-            nativeButton={false}
-            render={<Link href="#expect" />}
-            size="lg"
-            variant="outline"
-            className="border-white/80 bg-white/70 backdrop-blur hover:bg-white"
-          >
-            What to expect
-          </Button>
+            Come as you are, and be{" "}
+            <span className="relative whitespace-nowrap text-primary">
+              prayed for
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 220 14"
+                preserveAspectRatio="none"
+                className="absolute -bottom-2 left-0 h-3 w-full text-gold"
+              >
+                <path d="M3 10C60 3 150 2 217 8" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+              </svg>
+            </span>
+            .
+          </h1>
+          <p className="mt-7 max-w-xl text-lg leading-relaxed text-[#405468] md:text-xl">
+            Free, 30-minute healing prayer sessions with a small, caring team who will listen and pray with you, gently
+            and in confidence.
+          </p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <Button
+              nativeButton={false}
+              render={<Link href="/book" />}
+              size="lg"
+              className="px-7 shadow-[0_12px_28px_-12px_rgba(22,79,151,0.7)]"
+            >
+              Book a prayer session <ArrowRightIcon aria-hidden="true" />
+            </Button>
+            <Button
+              nativeButton={false}
+              render={<Link href="#expect" />}
+              size="lg"
+              variant="outline"
+              className="bg-white"
+            >
+              What to expect
+            </Button>
+          </div>
+          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2.5 text-[15px] font-medium text-[#3a4f66]">
+            {REASSURANCES.map((item) => (
+              <li key={item} className="flex items-center gap-2">
+                <span className="flex size-5 items-center justify-center rounded-full bg-white text-primary ring-1 ring-sand">
+                  <CheckIcon className="size-3.5" strokeWidth={3} aria-hidden="true" />
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
-        <Verse
-          verse={SCRIPTURE.welcome}
-          className="mt-14 max-w-xl rounded-3xl bg-white/75 px-6 py-6 shadow-[0_20px_50px_-30px_rgba(18,35,30,0.45)] backdrop-blur-md"
-        />
+
+        <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] shadow-[0_40px_80px_-40px_rgba(13,47,92,0.55)] ring-8 ring-white">
+            <Image
+              src={PHOTOS.comfort.src}
+              alt={PHOTOS.comfort.alt}
+              fill
+              priority
+              sizes="(min-width: 1024px) 480px, (min-width: 640px) 448px, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <figure className="relative -mt-16 ml-4 max-w-[330px] rounded-3xl bg-white p-6 shadow-[0_24px_50px_-28px_rgba(13,47,92,0.55)] sm:ml-auto sm:-mr-4 lg:absolute lg:bottom-10 lg:-left-14 lg:m-0">
+            <QuoteIcon className="size-7 text-gold" aria-hidden="true" />
+            <blockquote className="mt-2 font-heading text-[20px] leading-snug text-[#142a40] italic">
+              {verse.text}
+            </blockquote>
+            <figcaption className="mt-3 text-sm font-semibold tracking-[0.1em] text-gold-strong uppercase">
+              {verse.reference}
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
   )

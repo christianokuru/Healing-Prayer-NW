@@ -47,7 +47,7 @@ export function AttendanceCard({ days, now }: { days: AttendanceDay[]; now: Date
           return (
           <div key={day.date}>
             <div className="mb-1 flex items-center justify-between gap-3">
-              <p className="text-sm font-semibold text-[#3f524b]">
+              <p className="text-sm font-semibold text-[#3a4f66]">
                 {keyLabel(day.date)}
                 <span className="font-normal text-muted-foreground">
                   {" "}

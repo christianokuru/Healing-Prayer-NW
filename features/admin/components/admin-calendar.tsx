@@ -32,7 +32,7 @@ const DOT: Record<string, string> = {
   no_show: "bg-[#b4433a]",
   open: "border-2 border-[#9db0a8] bg-card",
 }
-const dotClass = (s: SlotRowState) => DOT[s] ?? "bg-[#dce4e0]"
+const dotClass = (s: SlotRowState) => DOT[s] ?? "bg-[#dbe5f0]"
 
 const LEGEND: [string, string][] = [
   ["Confirmed", DOT.confirmed],
@@ -45,9 +45,9 @@ const LEGEND: [string, string][] = [
 
 function cellSummary(c: CalendarCell) {
   if (c.blocked) return { text: "Cancelled", tone: "text-danger-foreground" }
-  if (c.past) return { text: c.booked ? `${c.booked} held` : "No sessions", tone: "text-[#3f524b]" }
+  if (c.past) return { text: c.booked ? `${c.booked} held` : "No sessions", tone: "text-[#3a4f66]" }
   if (c.pending) return { text: `${c.booked}/4 · ${c.pending} waiting`, tone: "text-warning-foreground" }
-  return { text: `${c.booked} of 4 booked`, tone: "text-[#3f524b]" }
+  return { text: `${c.booked} of 4 booked`, tone: "text-[#3a4f66]" }
 }
 
 export function AdminCalendar() {
@@ -113,7 +113,7 @@ export function AdminCalendar() {
             </Button>
           </div>
 
-          <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-[#3f524b]">
+          <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-[#3a4f66]">
             {LEGEND.map(([label, cls]) => (
               <span key={label} className="flex items-center gap-1.5">
                 <span className={cn("size-2.5 rounded-full", cls)} aria-hidden="true" />
@@ -152,7 +152,7 @@ export function AdminCalendar() {
                           ? "border-2 border-primary bg-primary-soft"
                           : c.blocked
                             ? "border-[#e3c2be] bg-[repeating-linear-gradient(135deg,#f7f0ef_0_6px,#fff_6px_12px)]"
-                            : "border-input bg-card hover:border-primary hover:shadow-[0_4px_14px_rgba(18,35,30,0.08)]",
+                            : "border-input bg-card hover:border-primary hover:shadow-[0_4px_14px_rgba(15,34,54,0.08)]",
                         !c.inMonth && "opacity-50",
                         c.isToday && selected !== c.key && "ring-2 ring-info"
                       )}
@@ -196,7 +196,7 @@ export function AdminCalendar() {
               {relativeDays(slotStartIso(selected, SCHEDULE.slotTimes[0]), now)}
             </p>
             <h2 className="mt-0.5 font-heading text-[26px] leading-tight font-medium">{keyLabel(selected)}</h2>
-            <p className="mt-1 mb-3 text-sm text-[#44564f]">
+            <p className="mt-1 mb-3 text-sm text-[#405468]">
               {selectedCell?.blocked
                 ? "Cancelled by you"
                 : isPast

@@ -49,7 +49,7 @@ export function ConfirmDialog({
         <AlertDialogHeader className="place-items-start text-left">
           <AlertDialogTitle className="text-2xl leading-tight">{title}</AlertDialogTitle>
           {description && (
-            <AlertDialogDescription className="text-[15px] leading-relaxed text-[#44564f]">
+            <AlertDialogDescription className="text-[15px] leading-relaxed text-[#405468]">
               {description}
             </AlertDialogDescription>
           )}

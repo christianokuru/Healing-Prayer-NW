@@ -18,7 +18,7 @@ const TONE_CLASS: Record<Tone, string> = {
   success: "bg-primary-soft text-primary-strong",
   warning: "bg-warning-soft text-warning-foreground",
   info: "bg-info-soft text-info-foreground",
-  neutral: "bg-surface-muted text-[#44564f]",
+  neutral: "bg-surface-muted text-[#405468]",
   danger: "bg-danger-soft text-danger-foreground",
 }
 

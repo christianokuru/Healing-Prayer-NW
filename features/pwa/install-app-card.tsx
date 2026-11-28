@@ -49,7 +49,7 @@ export function InstallAppCard({ persistent, className }: { persistent?: boolean
         </Button>
       )}
       {support === "ios" && (
-        <ol className="mt-4 flex flex-col gap-2 rounded-xl bg-surface-muted p-3.5 text-sm text-[#3f524b]">
+        <ol className="mt-4 flex flex-col gap-2 rounded-xl bg-surface-muted p-3.5 text-sm text-[#3a4f66]">
           <li className="flex items-center gap-2">
             1. Tap <ShareIcon className="size-4 text-info" aria-label="the Share button" /> at the bottom of Safari
           </li>

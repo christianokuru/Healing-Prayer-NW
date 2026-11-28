@@ -18,10 +18,10 @@ const Toaster = (props: ToasterProps) => (
     toastOptions={{
       classNames: {
         toast:
-          "!bg-[#12231e] !text-white !border-transparent !rounded-xl !shadow-lg !gap-3 !text-[15px] !font-sans",
+          "!bg-[#0f2236] !text-white !border-transparent !rounded-xl !shadow-lg !gap-3 !text-[15px] !font-sans",
         description: "!text-white/75",
         actionButton: "!bg-transparent !text-[#9fd8c2] !font-semibold !text-sm !h-9 !px-2",
-        closeButton: "!bg-[#12231e] !text-white !border-white/20",
+        closeButton: "!bg-[#0f2236] !text-white !border-white/20",
       },
     }}
     {...props}

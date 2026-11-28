@@ -26,7 +26,7 @@ export function WizardStepper({ steps, current }: { steps: WizardStep[]; current
             <span
               className={cn(
                 "h-1.5 rounded-full transition-colors duration-300",
-                done || active ? "bg-primary" : "bg-[#dce4e0]"
+                done || active ? "bg-primary" : "bg-[#dbe5f0]"
               )}
             />
             <span

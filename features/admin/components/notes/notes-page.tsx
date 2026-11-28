@@ -71,7 +71,7 @@ export function NotesPage() {
       )}
 
       {notes.data && notes.data.length > 0 && shown.length === 0 && (
-        <p className="rounded-2xl bg-surface-muted px-4 py-3 text-[15px] text-[#3f524b]">No notes match “{query}”.</p>
+        <p className="rounded-2xl bg-surface-muted px-4 py-3 text-[15px] text-[#3a4f66]">No notes match “{query}”.</p>
       )}
 
       <div className="flex flex-col gap-3">

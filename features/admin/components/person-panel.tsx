@@ -76,7 +76,7 @@ export function PersonPanel({ personId }: { personId: string | null }) {
 
       <PersonNotes personId={p.id} notes={p.notes} />
 
-      <h3 className="mb-2 text-sm font-semibold text-[#3f524b]">Prayer points over time</h3>
+      <h3 className="mb-2 text-sm font-semibold text-[#3a4f66]">Prayer points over time</h3>
       {timeline.length === 0 ? (
         <p className="text-sm text-muted-foreground">No sessions yet. This will be their first visit.</p>
       ) : (
@@ -88,7 +88,7 @@ export function PersonPanel({ personId }: { personId: string | null }) {
                 {fmt.dayMonthYear(b.slotStart)}
                 <StatusBadge status={adminStatus(b, now)} label={adminStatusLabel(adminStatus(b, now))} size="sm" />
               </div>
-              <p className="mt-1 font-heading text-[16px] leading-relaxed text-[#26392f]">“{b.prayerPoints}”</p>
+              <p className="mt-1 font-heading text-[16px] leading-relaxed text-[#22364b]">“{b.prayerPoints}”</p>
               {b.followUpSentAt && (
                 <p className="mt-1 text-[13px] text-muted-foreground">You emailed them on {fmt.dayMonth(b.followUpSentAt)}.</p>
               )}

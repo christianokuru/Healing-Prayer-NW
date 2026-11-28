@@ -115,7 +115,7 @@ export function AdminHistory() {
                 "h-10 shrink-0 rounded-full border px-4 text-sm font-medium transition-colors",
                 range === r.id
                   ? "border-primary-strong bg-primary-strong text-white"
-                  : "border-input bg-card text-[#3f524b] hover:border-primary"
+                  : "border-input bg-card text-[#3a4f66] hover:border-primary"
               )}
             >
               {r.label}

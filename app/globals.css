@@ -42,14 +42,13 @@
   --color-danger-soft: var(--danger-soft);
   --color-danger-foreground: var(--danger-foreground);
 
-  /* Warm welcome colours for the public pages. */
-  --color-rose: var(--rose);
-  --color-rose-strong: var(--rose-strong);
-  --color-rose-soft: var(--rose-soft);
+  /* Public page surfaces and the gold accent. */
   --color-cream: var(--cream);
   --color-sand: var(--sand);
   --color-sky: var(--sky);
   --color-gold: var(--gold);
+  --color-gold-strong: var(--gold-strong);
+  --color-gold-soft: var(--gold-soft);
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -62,29 +61,29 @@
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Healing Prayer Northwest — calm green & blue. Light only for now;
-   the brown dark theme is a planned follow-up. */
+/* Healing Prayer Northwest — one calm blue, with warm gold as the only accent.
+   Light only for now. */
 :root {
-  --background: #f3f6f4;
-  --foreground: #12231e;
+  --background: #f5f9fd;
+  --foreground: #0f2236;
   --card: #ffffff;
-  --card-foreground: #12231e;
+  --card-foreground: #0f2236;
   --popover: #ffffff;
-  --popover-foreground: #12231e;
-  --surface-muted: #eef2f0;
+  --popover-foreground: #0f2236;
+  --surface-muted: #edf3f9;
 
-  --primary: #1d6a55;
+  --primary: #1f68c2;
   --primary-foreground: #ffffff;
-  --primary-strong: #12493b;
-  --primary-deep: #0b2e25;
-  --primary-soft: #e4f1eb;
+  --primary-strong: #164f97;
+  --primary-deep: #0d2f5c;
+  --primary-soft: #e5effb;
 
-  --secondary: #e4f1eb;
-  --secondary-foreground: #12493b;
-  --muted: #eef2f0;
-  --muted-foreground: #4e6159;
-  --accent: #e4f1eb;
-  --accent-foreground: #12493b;
+  --secondary: #e5effb;
+  --secondary-foreground: #164f97;
+  --muted: #edf3f9;
+  --muted-foreground: #4b5f76;
+  --accent: #e5effb;
+  --accent-foreground: #164f97;
 
   --info: #275a9c;
   --info-soft: #e6eef8;
@@ -97,18 +96,17 @@
   --destructive: #a3342c;
   --destructive-foreground: #ffffff;
 
-  /* Dawn: rose, cream, sand, sky and a little gold, alongside the sage green. */
-  --rose: #b4535b;
-  --rose-strong: #8e3a42;
-  --rose-soft: #f9e8e6;
-  --cream: #fcf8f2;
-  --sand: #f4eadd;
-  --sky: #dfecf3;
-  --gold: #d6a24a;
+  /* Public pages: pale blue surfaces, and gold used sparingly as the accent. */
+  --cream: #f5f9fd;
+  --sand: #e1eaf5;
+  --sky: #e5effb;
+  --gold: #e0a43a;
+  --gold-strong: #8f6110;
+  --gold-soft: #fcf3e2;
 
-  --border: #dde6e1;
-  --input: #c3d0ca;
-  --ring: #2f8a70;
+  --border: #dbe5f0;
+  --input: #c3d3e6;
+  --ring: #2f7ad6;
   --radius: 0.75rem;
 }
 
@@ -155,12 +153,6 @@
   }
   .tabular {
     font-variant-numeric: tabular-nums;
-  }
-  /* Hearts and crosses, for the scripture band on the home page. */
-  .pattern-hearts {
-    background-color: var(--rose-soft);
-    background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2256%22%20height=%2256%22%20viewBox=%220%200%2056%2056%22%3E%3Cg%20fill=%22none%22%20stroke=%22%23b4535b%22%20stroke-width=%221.6%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20opacity=%220.55%22%3E%3Cpath%20d=%22M14%2021c-3-3.2-8-1.6-8%202.6%200%203.6%204.4%206.4%208%209.4%203.6-3%208-5.8%208-9.4%200-4.2-5-5.8-8-2.6z%22/%3E%3Cpath%20d=%22M42%2040v12M37%2045h10%22/%3E%3Cpath%20d=%22M42%204v10M37.5%208h9%22/%3E%3C/g%3E%3C/svg%3E");
-    background-size: 56px 56px;
   }
 }
 

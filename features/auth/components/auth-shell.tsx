@@ -62,7 +62,7 @@ export function AuthHeading({ title, description }: { title: ReactNode; descript
   return (
     <div className="mb-7">
       <h1 className="font-heading text-[34px] leading-[1.1] font-medium tracking-[-0.02em]">{title}</h1>
-      {description && <p className="mt-2 text-base text-[#44564f]">{description}</p>}
+      {description && <p className="mt-2 text-base text-[#405468]">{description}</p>}
     </div>
   )
 }

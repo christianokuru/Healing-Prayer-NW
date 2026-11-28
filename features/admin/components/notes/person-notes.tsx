@@ -15,7 +15,7 @@ export function PersonNotes({ personId, notes }: { personId: string; notes: Note
   return (
     <section className="mb-6">
       <div className="mb-2 flex items-center justify-between gap-3">
-        <h3 className="text-sm font-semibold text-[#3f524b]">Your notes</h3>
+        <h3 className="text-sm font-semibold text-[#3a4f66]">Your notes</h3>
         <Button variant="ghost" size="sm" className="-mr-2" onClick={() => setWriting(true)}>
           <PlusIcon aria-hidden="true" /> Add note
         </Button>

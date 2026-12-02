@@ -12,11 +12,12 @@ import {
 
 import type { DisplayStatus } from "@/lib/domain/types"
 
-type Tone = "success" | "warning" | "info" | "neutral" | "danger"
+type Tone = "success" | "done" | "warning" | "info" | "neutral" | "danger"
 
 const TONE_CLASS: Record<Tone, string> = {
   success: "bg-primary-soft text-primary-strong",
   warning: "bg-warning-soft text-warning-foreground",
+  done: "bg-success-soft text-success-foreground",
   info: "bg-info-soft text-info-foreground",
   neutral: "bg-surface-muted text-[#405468]",
   danger: "bg-danger-soft text-danger-foreground",
@@ -26,8 +27,8 @@ const TONE_CLASS: Record<Tone, string> = {
 export const STATUS_META: Record<DisplayStatus, { label: string; tone: Tone; icon: LucideIcon }> = {
   pending: { label: "Waiting for approval", tone: "warning", icon: ClockIcon },
   confirmed: { label: "Confirmed", tone: "success", icon: CheckIcon },
-  completed: { label: "Completed", tone: "info", icon: CircleCheckBigIcon },
-  attended: { label: "Completed", tone: "info", icon: CircleCheckBigIcon },
+  completed: { label: "Completed", tone: "done", icon: CircleCheckBigIcon },
+  attended: { label: "Completed", tone: "done", icon: CircleCheckBigIcon },
   unmarked: { label: "Attendance not marked", tone: "warning", icon: CircleDashedIcon },
   declined: { label: "Declined", tone: "neutral", icon: XIcon },
   cancelled: { label: "Cancelled", tone: "neutral", icon: BanIcon },

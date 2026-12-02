@@ -27,7 +27,7 @@ const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
 const DOT: Record<string, string> = {
   confirmed: "bg-primary",
   pending: "bg-warning",
-  completed: "bg-info",
+  completed: "bg-success",
   unmarked: "border-2 border-warning bg-card",
   no_show: "bg-[#b4433a]",
   open: "border-2 border-[#9db0a8] bg-card",

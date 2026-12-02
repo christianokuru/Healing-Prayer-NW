@@ -33,6 +33,9 @@
   --color-card: var(--card);
   --color-surface-muted: var(--surface-muted);
 
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-foreground: var(--success-foreground);
   --color-info: var(--info);
   --color-info-soft: var(--info-soft);
   --color-info-foreground: var(--info-foreground);
@@ -85,9 +88,14 @@
   --accent: #e5effb;
   --accent-foreground: #164f97;
 
-  --info: #275a9c;
-  --info-soft: #e6eef8;
-  --info-foreground: #1f4c86;
+  /* Light green: sessions that happened ("Came"). */
+  --success: #5cbf80;
+  --success-soft: #e6f6ec;
+  --success-foreground: #1d6b3c;
+
+  --info: #4a8ad6;
+  --info-soft: #e8f0fa;
+  --info-foreground: #2a5ea3;
   --warning: #d69a00;
   --warning-soft: #fcf1da;
   --warning-foreground: #6e4600;

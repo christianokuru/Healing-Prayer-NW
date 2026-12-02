@@ -49,7 +49,7 @@ function MonthlyBars({ monthly }: { monthly: AnalyticsSummary["monthly"] }) {
 /** Came / didn't come / not marked yet, from the attendance the minister records. */
 function AttendanceBars({ a }: { a: AnalyticsSummary }) {
   const rows = [
-    { label: "Came", count: a.sessionsHeld, bar: "bg-primary" },
+    { label: "Came", count: a.sessionsHeld, bar: "bg-success" },
     { label: "Didn't come", count: a.noShows, bar: "bg-[#b4433a]" },
     { label: "Not marked yet", count: a.unmarked, bar: "bg-warning" },
   ]

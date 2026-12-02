@@ -79,9 +79,12 @@ export function AttendanceControl({ booking, className }: AttendanceControlProps
     <div role="group" aria-label={`Did ${name} come?`} className="flex gap-2">
       <Button
         size="sm"
-        variant={current === "attended" ? "default" : "outline"}
+        variant="outline"
         aria-pressed={current === "attended"}
-        className="flex-1 sm:flex-none"
+        className={cn(
+          "flex-1 sm:flex-none",
+          current === "attended" && "border-success/60 bg-success-soft text-success-foreground hover:bg-success-soft"
+        )}
         onClick={() => choose("attended")}
       >
         <CheckIcon aria-hidden="true" /> Came

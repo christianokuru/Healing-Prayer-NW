@@ -1,7 +1,7 @@
 "use client"
 
 import { cn } from "cn"
-import { CalendarDaysIcon, ChartColumnIcon, HistoryIcon, HouseIcon, NotebookPenIcon } from "lucide-react"
+import { BookOpenTextIcon, CalendarDaysIcon, ChartColumnIcon, HistoryIcon, HouseIcon, NotebookPenIcon } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import type { ReactNode } from "react"
@@ -22,6 +22,7 @@ const BASE_NAV: NavItem[] = [
   { href: "/admin/history", label: "History", icon: HistoryIcon },
   { href: "/admin/notes", label: "Notes", icon: NotebookPenIcon },
   { href: "/admin/analytics", label: "Analytics", icon: ChartColumnIcon },
+  { href: "/admin/guides", label: "Guides", icon: BookOpenTextIcon },
 ]
 
 /** Overview badge: requests to answer + sessions to mark. Only fetched for the admin. */

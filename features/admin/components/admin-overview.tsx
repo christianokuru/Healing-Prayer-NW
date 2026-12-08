@@ -108,17 +108,20 @@ export function AdminOverview() {
               value={isBlocked ? "–" : bookedToday}
               unit={isBlocked ? "cancelled" : `of ${SCHEDULE.slotTimes.length} booked`}
               footer={
-                <span className="flex gap-1" aria-hidden="true">
-                  {rows.map((r) => (
-                    <span
-                      key={r.start}
-                      className={cn(
-                        "h-1.5 flex-1 rounded-full",
-                        r.state === "confirmed" ? "bg-primary" : r.state === "pending" ? "bg-warning" : "bg-[#dbe5f0]"
-                      )}
-                    />
-                  ))}
-                </span>
+                <>
+                  <span className="flex gap-1" aria-hidden="true">
+                    {rows.map((r) => (
+                      <span
+                        key={r.start}
+                        className={cn(
+                          "h-1.5 flex-1 rounded-full",
+                          r.state === "confirmed" ? "bg-primary" : r.state === "pending" ? "bg-warning" : "bg-[#dbe5f0]"
+                        )}
+                      />
+                    ))}
+                  </span>
+                  <span className="mt-2 block text-xs text-muted-foreground">Shows the upcoming Thursday only</span>
+                </>
               }
             />
             <StatTile

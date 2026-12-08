@@ -26,7 +26,7 @@ export function Field({ label, hint, error, aside, className, children }: FieldP
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
       <div className="flex items-baseline justify-between gap-3">
-        <Label htmlFor={id} className="text-[15px] font-semibold text-foreground">
+        <Label htmlFor={id} className="text-[0.9375rem] font-semibold text-foreground">
           {label}
         </Label>
         {aside}
@@ -104,7 +104,7 @@ export function PasswordField({
 export function FormError({ message }: { message?: string | null }) {
   if (!message) return null
   return (
-    <div role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-[15px] font-medium text-danger-foreground">
+    <div role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-[0.9375rem] font-medium text-danger-foreground">
       {message}
     </div>
   )

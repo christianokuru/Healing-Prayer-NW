@@ -29,7 +29,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className="hidden h-11 items-center rounded-xl px-3.5 text-[15px] font-medium text-[#3a4f66] transition-colors hover:bg-primary-soft hover:text-primary-strong lg:flex"
+                className="hidden h-11 items-center rounded-xl px-3.5 text-[0.9375rem] font-medium text-[#3a4f66] transition-colors hover:bg-primary-soft hover:text-primary-strong lg:flex"
               >
                 {item.label}
               </Link>
@@ -54,12 +54,12 @@ export function PublicShell({ children }: { children: ReactNode }) {
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-[1.3fr_1fr_1fr] md:px-8">
           <div>
             <Logo href="/" />
-            <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-[#405468]">
+            <p className="mt-4 max-w-sm text-[0.9375rem] leading-relaxed text-[#405468]">
               Free healing prayer every {SCHEDULE.weekdayName} evening at {MINISTRY.location.name}, Calgary. All are
               welcome.
             </p>
           </div>
-          <div className="text-[15px] text-[#405468]">
+          <div className="text-[0.9375rem] text-[#405468]">
             <h2 className="mb-3 font-heading text-lg font-medium text-foreground">Visit</h2>
             <p>
               {MINISTRY.location.name}
@@ -72,7 +72,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
               {SCHEDULE.weekdayName}s, {SCHEDULE.hoursLabel}
             </p>
           </div>
-          <div className="text-[15px] text-[#405468]">
+          <div className="text-[0.9375rem] text-[#405468]">
             <h2 className="mb-3 font-heading text-lg font-medium text-foreground">Get in touch</h2>
             <a href={`mailto:${MINISTRY.contactEmail}`} className="font-semibold text-primary-strong underline">
               {MINISTRY.contactEmail}

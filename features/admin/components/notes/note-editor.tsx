@@ -59,7 +59,7 @@ export function NoteEditor({ open, onOpenChange, note, personId: fixedPerson }: 
     >
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="note-body" className="text-[15px] font-semibold">
+          <Label htmlFor="note-body" className="text-[0.9375rem] font-semibold">
             Note
           </Label>
           <Textarea
@@ -75,7 +75,7 @@ export function NoteEditor({ open, onOpenChange, note, personId: fixedPerson }: 
         </div>
         {!fixedPerson && (
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="note-person" className="text-[15px] font-semibold">
+            <Label htmlFor="note-person" className="text-[0.9375rem] font-semibold">
               About someone? <span className="font-normal text-muted-foreground">(optional)</span>
             </Label>
             <select

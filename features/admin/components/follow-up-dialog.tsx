@@ -82,7 +82,7 @@ export function FollowUpDialog({ booking, open, onOpenChange }: FollowUpDialogPr
     >
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor={`fu-subject-${booking.id}`} className="text-[15px] font-semibold">
+          <Label htmlFor={`fu-subject-${booking.id}`} className="text-[0.9375rem] font-semibold">
             Subject
           </Label>
           <Input
@@ -93,7 +93,7 @@ export function FollowUpDialog({ booking, open, onOpenChange }: FollowUpDialogPr
           />
         </div>
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor={`fu-message-${booking.id}`} className="text-[15px] font-semibold">
+          <Label htmlFor={`fu-message-${booking.id}`} className="text-[0.9375rem] font-semibold">
             Message
           </Label>
           <Textarea

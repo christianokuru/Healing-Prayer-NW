@@ -153,7 +153,7 @@ export function AdminHistory() {
                       <InitialsAvatar name={b.visitor.fullName} size="sm" />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-semibold">{b.visitor.fullName}</span>
-                        <span className="block text-[13px] text-muted-foreground">
+                        <span className="block text-[0.8125rem] text-muted-foreground">
                           {fmt.dateShort(b.slotStart)} · {fmt.time(b.slotStart)}
                           {b.mode === "online" ? " · Zoom" : ""}
                         </span>

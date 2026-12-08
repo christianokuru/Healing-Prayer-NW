@@ -38,7 +38,7 @@ export function BlockDayControls({ date, blocked, affected }: BlockDayControlsPr
   if (blocked) {
     return (
       <div className="rounded-2xl border border-dashed border-[#b9c7c0] bg-surface-muted p-4 text-center">
-        <p className="text-[15px] text-[#3a4f66]">
+        <p className="text-[0.9375rem] text-[#3a4f66]">
           This Thursday is cancelled{blocked.reason ? `: ${blocked.reason}` : ""}. Visitors can&apos;t book it.
         </p>
         <Button variant="outline" className="mt-3" disabled={unblock.isPending} onClick={restore}>

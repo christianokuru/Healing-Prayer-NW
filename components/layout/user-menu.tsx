@@ -70,12 +70,12 @@ export function UserMenu({ tone = "dark", showName = true }: UserMenuProps) {
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         {demoTools && (
-          <DropdownMenuItem className="h-10 gap-2.5 px-2.5 text-[15px]" onClick={resetDemo}>
+          <DropdownMenuItem className="h-10 gap-2.5 px-2.5 text-[0.9375rem]" onClick={resetDemo}>
             <RotateCcwIcon className="size-4" aria-hidden="true" /> Reset demo data
           </DropdownMenuItem>
         )}
         <DropdownMenuItem
-          className="h-10 gap-2.5 px-2.5 text-[15px]"
+          className="h-10 gap-2.5 px-2.5 text-[0.9375rem]"
           disabled={logout.isPending}
           onClick={() => logout.mutate()}
         >

@@ -13,7 +13,7 @@ const STEPS = [
 export function HowItWorksCard() {
   return (
     <Surface>
-      <h2 className="mb-4 font-heading text-[22px] font-medium">How it works</h2>
+      <h2 className="mb-4 font-heading text-[1.375rem] font-medium">How it works</h2>
       <ol className="flex flex-col gap-4">
         {STEPS.map((s, i) => (
           <li key={s.title} className="flex gap-3.5">
@@ -49,8 +49,8 @@ export function LocationCard() {
         </span>
       </div>
       <div className="p-5">
-        <h2 className="text-[17px] font-semibold">Where we meet</h2>
-        <p className="mt-1 text-[15px] text-[#405468]">
+        <h2 className="text-[1.0625rem] font-semibold">Where we meet</h2>
+        <p className="mt-1 text-[0.9375rem] text-[#405468]">
           {location.name}
           <br />
           {location.street}, {location.city}

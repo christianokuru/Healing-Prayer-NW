@@ -31,7 +31,7 @@ export function WizardStepper({ steps, current }: { steps: WizardStep[]; current
             />
             <span
               className={cn(
-                "truncate text-[13px] sm:text-sm",
+                "truncate text-[0.8125rem] sm:text-sm",
                 active ? "font-bold text-foreground" : done ? "font-medium text-primary-strong" : "text-muted-foreground"
               )}
             >

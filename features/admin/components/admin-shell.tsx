@@ -49,7 +49,7 @@ function Sidebar({ items }: { items: NavItem[] }) {
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex h-12 items-center gap-3 rounded-xl px-3.5 text-[15px] font-medium transition-colors",
+                "flex h-12 items-center gap-3 rounded-xl px-3.5 text-[0.9375rem] font-medium transition-colors",
                 active ? "bg-white/14 font-semibold text-white" : "text-white/80 hover:bg-white/8 hover:text-white"
               )}
             >

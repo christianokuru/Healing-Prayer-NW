@@ -142,11 +142,11 @@ export function ManageBooking({ token }: { token: string }) {
   return (
     <div className="mx-auto max-w-2xl animate-rise">
       <p className="text-base text-muted-foreground">Hello {firstName},</p>
-      <h1 className="mt-1 font-heading text-[32px] leading-tight font-medium md:text-[38px]">Your prayer session</h1>
+      <h1 className="mt-1 font-heading text-[2rem] leading-tight font-medium md:text-[2.375rem]">Your prayer session</h1>
 
       <Surface className="mt-6 p-5 md:p-8">
         <StatusBadge status={status} />
-        <p className="mt-4 font-heading text-[26px] leading-tight font-medium">{fmt.dateFull(booking.slotStart)}</p>
+        <p className="mt-4 font-heading text-[1.625rem] leading-tight font-medium">{fmt.dateFull(booking.slotStart)}</p>
         <p className="mt-1 text-lg font-semibold tabular">
           {fmt.timeRange(booking.slotStart)} <span className="font-normal text-muted-foreground">(Calgary time)</span>
         </p>
@@ -173,8 +173,8 @@ export function ManageBooking({ token }: { token: string }) {
       </Surface>
 
       <Surface className="mt-6">
-        <h2 className="text-[17px] font-semibold">What you asked prayer for</h2>
-        <p className="mt-2 font-heading text-[17px] leading-relaxed whitespace-pre-line text-[#263a50]">
+        <h2 className="text-[1.0625rem] font-semibold">What you asked prayer for</h2>
+        <p className="mt-2 font-heading text-[1.0625rem] leading-relaxed whitespace-pre-line text-[#263a50]">
           “{booking.prayerPoints}”
         </p>
         <p className="mt-4 text-sm text-muted-foreground">

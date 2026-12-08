@@ -84,7 +84,7 @@ export function LateNoticeDialog({ token, booking, open, onOpenChange }: DialogP
       }
     >
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="late-note" className="text-[15px] font-semibold">
+        <Label htmlFor="late-note" className="text-[0.9375rem] font-semibold">
           Add a short note <span className="font-normal text-muted-foreground">(optional)</span>
         </Label>
         <Textarea

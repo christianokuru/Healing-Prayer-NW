@@ -25,7 +25,7 @@ export function SurfaceHeader({
   return (
     <div className={cn("mb-4 flex items-start justify-between gap-3", className)}>
       <div className="min-w-0">
-        <h2 className="font-heading text-[22px] leading-tight font-medium md:text-2xl">{title}</h2>
+        <h2 className="font-heading text-[1.375rem] leading-tight font-medium md:text-2xl">{title}</h2>
         {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
       </div>
       {action}

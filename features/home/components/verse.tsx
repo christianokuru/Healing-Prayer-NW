@@ -20,7 +20,7 @@ export function Verse({ verse, className, size = "md", align = "center", tone = 
         className={cn(
           "font-heading leading-snug italic",
           onDark ? "text-white" : "text-[#142a40]",
-          size === "lg" ? "text-[26px] md:text-[38px]" : "text-[20px] md:text-[23px]"
+          size === "lg" ? "text-[1.625rem] md:text-[2.375rem]" : "text-[1.25rem] md:text-[1.4375rem]"
         )}
       >
         “{verse.text}”

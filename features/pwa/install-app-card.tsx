@@ -33,7 +33,7 @@ export function InstallAppCard({ persistent, className }: { persistent?: boolean
       <div className="flex items-center gap-3 pr-8">
         <LogoMark className="size-11 rounded-2xl" />
         <div>
-          <h2 className="text-[16px] font-semibold">
+          <h2 className="text-[1rem] font-semibold">
             {support === "installed" ? "The app is installed" : "Add the app to your phone"}
           </h2>
           <p className="text-sm text-muted-foreground">

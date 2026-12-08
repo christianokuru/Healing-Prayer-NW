@@ -63,7 +63,7 @@ export function StatusBadge({ status, label, className, size = "md" }: StatusBad
     <span
       className={cn(
         "inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full font-semibold whitespace-nowrap",
-        size === "md" ? "px-3 py-1 text-[13px]" : "px-2.5 py-0.5 text-xs",
+        size === "md" ? "px-3 py-1 text-[0.8125rem]" : "px-2.5 py-0.5 text-xs",
         TONE_CLASS[meta.tone],
         className
       )}

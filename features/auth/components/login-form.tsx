@@ -55,7 +55,7 @@ export function LoginForm() {
           Log in
         </SubmitButton>
       </form>
-      <p className="mt-6 text-center text-[15px] text-[#405468]">
+      <p className="mt-6 text-center text-[0.9375rem] text-[#405468]">
         Looking to book a prayer session?{" "}
         <Link href="/book" className="font-semibold text-primary-strong hover:underline">
           Book here, no account needed

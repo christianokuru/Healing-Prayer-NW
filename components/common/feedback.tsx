@@ -25,7 +25,7 @@ export function EmptyState({
         <Icon className="size-6" aria-hidden="true" />
       </span>
       <h3 className="text-lg font-semibold">{title}</h3>
-      {description && <p className="mt-1 max-w-sm text-[15px] text-muted-foreground">{description}</p>}
+      {description && <p className="mt-1 max-w-sm text-[0.9375rem] text-muted-foreground">{description}</p>}
       {action && <div className="mt-5">{action}</div>}
     </div>
   )
@@ -38,7 +38,7 @@ export function ErrorState({ error, onRetry, className }: { error: unknown; onRe
         <CloudOffIcon className="size-6" aria-hidden="true" />
       </span>
       <h3 className="text-lg font-semibold">We couldn&apos;t load this</h3>
-      <p className="mt-1 max-w-sm text-[15px] text-muted-foreground">{errorMessage(error)}</p>
+      <p className="mt-1 max-w-sm text-[0.9375rem] text-muted-foreground">{errorMessage(error)}</p>
       {onRetry && (
         <Button variant="outline" className="mt-5" onClick={onRetry}>
           Try again

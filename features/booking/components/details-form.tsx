@@ -127,7 +127,7 @@ export function DetailsForm({ initial, agreed, onSubmit }: DetailsFormProps) {
             />
             <p
               className={cn(
-                "mt-1.5 text-right text-[13px] text-muted-foreground tabular",
+                "mt-1.5 text-right text-[0.8125rem] text-muted-foreground tabular",
                 points.length >= LIMITS.prayerPointsMax - 40 && "font-semibold text-warning-foreground"
               )}
             >

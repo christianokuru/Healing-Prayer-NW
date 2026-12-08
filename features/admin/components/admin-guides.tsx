@@ -73,7 +73,7 @@ function Shot({ name, alt, caption }: { name: keyof typeof SHOTS; alt: string; c
           className="h-auto w-full rounded-2xl border border-border bg-white shadow-[0_18px_40px_-28px_rgba(13,47,92,0.45)]"
         />
       </a>
-      <figcaption className="text-[15px] text-muted-foreground">
+      <figcaption className="text-[0.9375rem] text-muted-foreground">
         {caption} <span className="md:hidden">Tap the picture to see it bigger.</span>
       </figcaption>
     </figure>
@@ -107,7 +107,7 @@ function Legend({ items }: { items: [ReactNode, string, string, ("dot" | "bar")?
 
 function Tip({ children }: { children: ReactNode }) {
   return (
-    <p className="flex gap-3 rounded-2xl bg-gold-soft px-4 py-3.5 text-[16px] text-[#5c4210]">
+    <p className="flex gap-3 rounded-2xl bg-gold-soft px-4 py-3.5 text-[1rem] text-[#5c4210]">
       <LightbulbIcon className="mt-0.5 size-5 shrink-0 text-gold-strong" aria-hidden="true" />
       <span>{children}</span>
     </p>
@@ -115,7 +115,7 @@ function Tip({ children }: { children: ReactNode }) {
 }
 
 function Sub({ children }: { children: ReactNode }) {
-  return <h3 className="mt-2 text-[18px] font-semibold text-foreground">{children}</h3>
+  return <h3 className="mt-2 text-[1.125rem] font-semibold text-foreground">{children}</h3>
 }
 
 const GUIDES: Guide[] = [
@@ -495,7 +495,7 @@ export function AdminGuides() {
       />
 
       <nav aria-labelledby="guides-contents" className="mb-8 rounded-2xl border border-border bg-card p-5 md:p-6">
-        <h2 id="guides-contents" className="mb-3 flex items-center gap-2 text-[17px] font-semibold">
+        <h2 id="guides-contents" className="mb-3 flex items-center gap-2 text-[1.0625rem] font-semibold">
           <BookOpenTextIcon className="size-5 text-primary" aria-hidden="true" /> What would you like help with?
         </h2>
         <ul className="grid gap-1 sm:grid-cols-2">
@@ -505,7 +505,7 @@ export function AdminGuides() {
               <li key={g.id}>
                 <a
                   href={`#${g.id}`}
-                  className="flex min-h-12 items-center gap-3 rounded-xl px-3 text-[16px] font-medium text-primary-strong transition-colors hover:bg-primary-soft"
+                  className="flex min-h-12 items-center gap-3 rounded-xl px-3 text-[1rem] font-medium text-primary-strong transition-colors hover:bg-primary-soft"
                 >
                   <Icon className="size-5 shrink-0" aria-hidden="true" />
                   {g.title}
@@ -531,17 +531,17 @@ export function AdminGuides() {
                   <Icon className="size-6" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <h2 id={`${g.id}-title`} className="font-heading text-[26px] leading-tight font-medium">
+                  <h2 id={`${g.id}-title`} className="font-heading text-[1.625rem] leading-tight font-medium">
                     {g.title}
                   </h2>
-                  <p className="mt-1.5 text-[17px] text-[#405468]">{g.intro}</p>
+                  <p className="mt-1.5 text-[1.0625rem] text-[#405468]">{g.intro}</p>
                 </div>
               </div>
-              <div className="mt-5 flex max-w-3xl flex-col gap-4 text-[17px] leading-relaxed text-[#263a50]">
+              <div className="mt-5 flex max-w-3xl flex-col gap-4 text-[1.0625rem] leading-relaxed text-[#263a50]">
                 {g.body}
               </div>
               <p className="mt-6">
-                <a href="#guides-contents" className="text-[15px] font-medium text-primary-strong underline-offset-4 hover:underline">
+                <a href="#guides-contents" className="text-[0.9375rem] font-medium text-primary-strong underline-offset-4 hover:underline">
                   Back to the list
                 </a>
               </p>

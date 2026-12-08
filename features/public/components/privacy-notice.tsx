@@ -5,7 +5,7 @@ import { MINISTRY, PRIVACY } from "@/lib/config/ministry"
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="font-heading text-[24px] leading-tight font-medium">{title}</h2>
+      <h2 className="font-heading text-[1.5rem] leading-tight font-medium">{title}</h2>
       {children}
     </section>
   )
@@ -23,9 +23,9 @@ const contact = (
  */
 export function PrivacyNotice() {
   return (
-    <article className="mx-auto flex max-w-2xl animate-rise flex-col gap-8 text-[17px] leading-relaxed text-[#263a50]">
+    <article className="mx-auto flex max-w-2xl animate-rise flex-col gap-8 text-[1.0625rem] leading-relaxed text-[#263a50]">
       <header>
-        <h1 className="font-heading text-[34px] leading-tight font-medium md:text-[40px]">Privacy notice</h1>
+        <h1 className="font-heading text-[2.125rem] leading-tight font-medium md:text-[2.5rem]">Privacy notice</h1>
         <p className="mt-2 text-base text-muted-foreground">
           Last updated {PRIVACY.lastUpdated}
         </p>
@@ -43,7 +43,7 @@ export function PrivacyNotice() {
       </p>
 
       <section aria-labelledby="purpose-title" className="flex flex-col gap-3 rounded-2xl border border-sand bg-white p-6">
-        <h2 id="purpose-title" className="font-heading text-[24px] leading-tight font-medium">
+        <h2 id="purpose-title" className="font-heading text-[1.5rem] leading-tight font-medium">
           Purpose of this platform
         </h2>
         <p>

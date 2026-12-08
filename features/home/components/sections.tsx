@@ -51,7 +51,7 @@ function SectionTitle({ id, children }: { id: string; children: ReactNode }) {
   return (
     <h2
       id={id}
-      className="font-heading text-[34px] leading-[1.08] font-medium tracking-[-0.015em] text-foreground md:text-[48px]"
+      className="font-heading text-[2.125rem] leading-[1.08] font-medium tracking-[-0.015em] text-foreground md:text-[3rem]"
     >
       {children}
     </h2>
@@ -98,8 +98,8 @@ export function FactsStrip() {
           >
             <Icon className="size-7 shrink-0 text-primary" strokeWidth={1.6} aria-hidden="true" />
             <div className="min-w-0">
-              <p className="font-heading text-[18px] leading-tight font-medium text-foreground sm:text-[19px]">{title}</p>
-              <p className="mt-0.5 text-[14px] text-muted-foreground sm:text-[15px]">{body}</p>
+              <p className="font-heading text-[1.125rem] leading-tight font-medium text-foreground sm:text-[1.1875rem]">{title}</p>
+              <p className="mt-0.5 text-[0.875rem] text-muted-foreground sm:text-[0.9375rem]">{body}</p>
             </div>
           </li>
         ))}
@@ -152,7 +152,7 @@ export function WhoWePrayForSection() {
         <div className="mt-14 grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-8">
           <RoundedPhoto photo={PHOTOS.hero} sizes="(min-width: 1024px) 460px, 100vw" className="min-h-[340px]" />
           <div>
-            <h3 className="mb-5 font-heading text-[28px] leading-tight font-medium">Who we pray for</h3>
+            <h3 className="mb-5 font-heading text-[1.75rem] leading-tight font-medium">Who we pray for</h3>
             <ul className="grid gap-4 sm:grid-cols-2">
               {NEEDS.map(({ icon, title, body }) => (
                 <li
@@ -160,7 +160,7 @@ export function WhoWePrayForSection() {
                   className="rounded-[24px] border border-sand bg-white p-6 transition-shadow hover:shadow-[0_20px_40px_-30px_rgba(13,47,92,0.45)]"
                 >
                   <IconBadge icon={icon} />
-                  <h4 className="mt-5 font-heading text-[23px] leading-tight font-medium">{title}</h4>
+                  <h4 className="mt-5 font-heading text-[1.4375rem] leading-tight font-medium">{title}</h4>
                   <p className="mt-2 text-base leading-relaxed text-[#46596d]">{body}</p>
                 </li>
               ))}
@@ -233,7 +233,7 @@ export function ExpectSection() {
                   {i + 1}
                 </span>
               </span>
-              <h3 className="mt-5 font-heading text-[23px] leading-tight font-medium">{title}</h3>
+              <h3 className="mt-5 font-heading text-[1.4375rem] leading-tight font-medium">{title}</h3>
               <p className="mt-2 text-base leading-relaxed text-[#46596d]">{body}</p>
             </li>
           ))}
@@ -258,7 +258,7 @@ export function ScriptureBand() {
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-primary-deep/75" />
       <div className="mx-auto max-w-3xl text-center">
         <Verse verse={SCRIPTURE.sameForever} size="lg" tone="dark" />
-        <p className="mt-8 font-heading text-[28px] leading-tight font-medium text-white md:text-[40px]">
+        <p className="mt-8 font-heading text-[1.75rem] leading-tight font-medium text-white md:text-[2.5rem]">
           And He still heals today!
         </p>
       </div>
@@ -307,12 +307,12 @@ export function OurRoleSection() {
             {ROLE.map(({ icon, title, body }) => (
               <li key={title}>
                 <IconBadge icon={icon} />
-                <h3 className="mt-4 font-heading text-[21px] leading-tight font-medium">{title}</h3>
+                <h3 className="mt-4 font-heading text-[1.3125rem] leading-tight font-medium">{title}</h3>
                 <p className="mt-1.5 text-base leading-relaxed text-[#46596d]">{body}</p>
               </li>
             ))}
           </ul>
-          <p className="mt-10 rounded-2xl border border-sand bg-white px-5 py-4 text-[15px] leading-relaxed text-[#405468]">
+          <p className="mt-10 rounded-2xl border border-sand bg-white px-5 py-4 text-[0.9375rem] leading-relaxed text-[#405468]">
             Please keep seeing your doctor and care team.
           </p>
         </div>
@@ -370,7 +370,7 @@ export function TestimoniesSection() {
             <li key={text}>
               <figure className="flex h-full flex-col rounded-[24px] border border-sand bg-white p-7">
                 <QuoteIcon className="size-8 text-gold" aria-hidden="true" />
-                <blockquote className="mt-3 flex-1 font-heading text-[22px] leading-snug text-[#142a40] italic">
+                <blockquote className="mt-3 flex-1 font-heading text-[1.375rem] leading-snug text-[#142a40] italic">
                   “{text}”
                 </blockquote>
                 <figcaption className="mt-5 text-sm font-semibold tracking-[0.1em] text-gold-strong uppercase">
@@ -458,7 +458,7 @@ function MapCard() {
       <span className="absolute top-[34%] left-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 -rotate-45 items-center justify-center rounded-[50%_50%_50%_0] bg-primary shadow-[0_10px_24px_rgba(22,79,151,0.45)]">
         <span className="size-4 rounded-full bg-white" />
       </span>
-      <p className="absolute right-4 bottom-4 left-4 rounded-2xl bg-white/95 px-4 py-3 text-[15px] font-semibold text-[#142a40]">
+      <p className="absolute right-4 bottom-4 left-4 rounded-2xl bg-white/95 px-4 py-3 text-[0.9375rem] font-semibold text-[#142a40]">
         {MINISTRY.location.name} · Calgary
       </p>
     </div>
@@ -477,7 +477,7 @@ export function ClosingInvitation() {
           <div className="flex justify-center">
             <Eyebrow onDark>Don&apos;t wait</Eyebrow>
           </div>
-          <h2 id="closing-title" className="font-heading text-[36px] leading-[1.08] font-medium md:text-[52px]">
+          <h2 id="closing-title" className="font-heading text-[2.25rem] leading-[1.08] font-medium md:text-[3.25rem]">
             Experience God&apos;s love. Feel the power of prayer.{" "}
             <span className="text-gold">Be set free.</span>
           </h2>

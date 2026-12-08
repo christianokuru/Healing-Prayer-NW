@@ -8,7 +8,7 @@ export const initialsOf = (name: string) =>
     .map((p) => p[0]!.toUpperCase())
     .join("")
 
-const SIZES = { sm: "size-9 text-[13px]", md: "size-11 text-sm", lg: "size-14 text-base" }
+const SIZES = { sm: "size-9 text-[0.8125rem]", md: "size-11 text-sm", lg: "size-14 text-base" }
 
 export function InitialsAvatar({
   name,

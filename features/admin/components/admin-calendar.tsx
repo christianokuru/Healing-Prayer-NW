@@ -128,7 +128,7 @@ export function AdminCalendar() {
                 key={d}
                 role="columnheader"
                 className={cn(
-                  "py-1.5 text-center text-[11px] font-semibold tracking-wide uppercase sm:text-xs",
+                  "py-1.5 text-center text-[0.6875rem] font-semibold tracking-wide uppercase sm:text-xs",
                   i === SCHEDULE.weekday ? "text-primary-strong" : "text-muted-foreground"
                 )}
               >
@@ -157,7 +157,7 @@ export function AdminCalendar() {
                         c.isToday && selected !== c.key && "ring-2 ring-info"
                       )}
                     >
-                      <span className="text-sm font-bold sm:text-[15px]">{c.day}</span>
+                      <span className="text-sm font-bold sm:text-[0.9375rem]">{c.day}</span>
                       {!c.blocked && c.rows && (
                         <span className="mt-auto flex gap-[3px] sm:gap-1" aria-hidden="true">
                           {c.rows.map((r) => (
@@ -166,7 +166,7 @@ export function AdminCalendar() {
                         </span>
                       )}
                       {c.blocked && (
-                        <span className="mt-auto text-[10px] font-bold text-danger-foreground sm:hidden" aria-hidden="true">
+                        <span className="mt-auto text-[0.625rem] font-bold text-danger-foreground sm:hidden" aria-hidden="true">
                           OFF
                         </span>
                       )}
@@ -178,7 +178,7 @@ export function AdminCalendar() {
                     <div
                       key={c.key}
                       className={cn(
-                        "flex min-h-14 justify-center rounded-xl p-1.5 text-xs text-[#6a7c75] sm:min-h-24 sm:justify-start sm:p-2 sm:text-[13px]",
+                        "flex min-h-14 justify-center rounded-xl p-1.5 text-xs text-[#6a7c75] sm:min-h-24 sm:justify-start sm:p-2 sm:text-[0.8125rem]",
                         !c.inMonth && "opacity-40",
                         c.isToday && "font-bold text-info-foreground ring-2 ring-info"
                       )}
@@ -192,10 +192,10 @@ export function AdminCalendar() {
 
         <section ref={panelRef} aria-label="Selected Thursday" className="scroll-mt-24">
           <Surface className="lg:sticky lg:top-6">
-            <p className="text-[13px] font-medium text-muted-foreground">
+            <p className="text-[0.8125rem] font-medium text-muted-foreground">
               {relativeDays(slotStartIso(selected, SCHEDULE.slotTimes[0]), now)}
             </p>
-            <h2 className="mt-0.5 font-heading text-[26px] leading-tight font-medium">{keyLabel(selected)}</h2>
+            <h2 className="mt-0.5 font-heading text-[1.625rem] leading-tight font-medium">{keyLabel(selected)}</h2>
             <p className="mt-1 mb-3 text-sm text-[#405468]">
               {selectedCell?.blocked
                 ? "Cancelled by you"

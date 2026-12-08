@@ -79,7 +79,7 @@ export function ForgotPasswordForm() {
       </form>
       <Link
         href="/login"
-        className="mx-auto mt-6 flex items-center gap-2 text-[15px] font-semibold text-primary-strong hover:underline"
+        className="mx-auto mt-6 flex items-center gap-2 text-[0.9375rem] font-semibold text-primary-strong hover:underline"
       >
         <ArrowLeftIcon className="size-4" aria-hidden="true" /> Back to log in
       </Link>

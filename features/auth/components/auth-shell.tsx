@@ -23,10 +23,10 @@ export function AuthShell({ children }: { children: ReactNode }) {
         </svg>
         <Logo href="/" tone="light" />
         <div className="relative mt-auto max-w-md">
-          <p className="font-heading text-[40px] leading-[1.12] font-medium tracking-tight">
+          <p className="font-heading text-[2.5rem] leading-[1.12] font-medium tracking-tight">
             A quiet place to be prayed for.
           </p>
-          <p className="mt-5 text-[17px] leading-relaxed text-white/80">
+          <p className="mt-5 text-[1.0625rem] leading-relaxed text-white/80">
             Free 30-minute prayer sessions with a small team of prayer ministers, every {SCHEDULE.weekdayName} evening
             at {MINISTRY.location.name} in Calgary.
           </p>
@@ -61,7 +61,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
 export function AuthHeading({ title, description }: { title: ReactNode; description?: ReactNode }) {
   return (
     <div className="mb-7">
-      <h1 className="font-heading text-[34px] leading-[1.1] font-medium tracking-[-0.02em]">{title}</h1>
+      <h1 className="font-heading text-[2.125rem] leading-[1.1] font-medium tracking-[-0.02em]">{title}</h1>
       {description && <p className="mt-2 text-base text-[#405468]">{description}</p>}
     </div>
   )

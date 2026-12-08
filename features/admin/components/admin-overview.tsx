@@ -163,7 +163,7 @@ export function AdminOverview() {
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
         <section aria-label="Needs your attention" className="flex min-w-0 flex-col gap-3">
-          <h2 className="font-heading text-[24px] font-medium md:text-[26px]">Needs your attention</h2>
+          <h2 className="font-heading text-[1.5rem] font-medium md:text-[1.625rem]">Needs your attention</h2>
           {bookings.isPending && <ListSkeleton rows={3} />}
           {bookings.data && <AttendanceCard days={toMark} now={now} />}
           {bookings.data && pending.length === 0 && (
@@ -190,7 +190,7 @@ export function AdminOverview() {
             {bookings.isPending ? (
               <ListSkeleton rows={2} />
             ) : isBlocked ? (
-              <p className="rounded-xl bg-surface-muted px-4 py-3 text-[15px] text-[#3a4f66]">You cancelled this Thursday.</p>
+              <p className="rounded-xl bg-surface-muted px-4 py-3 text-[0.9375rem] text-[#3a4f66]">You cancelled this Thursday.</p>
             ) : (
               <DaySchedule rows={rows} now={now} />
             )}

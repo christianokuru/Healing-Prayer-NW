@@ -125,7 +125,7 @@ export function BookingWizard() {
       <WizardStepper steps={STEPS} current={state.step} />
 
       <Surface className="p-5 md:p-8">
-        <h2 className="text-[22px] font-semibold">{heading.title}</h2>
+        <h2 className="text-[1.375rem] font-semibold">{heading.title}</h2>
         <p className="mt-1 mb-6 text-base text-[#46596d]">
           {state.step === "time" && state.date ? `${keyLabel(state.date)} · ${heading.sub}` : heading.sub}
         </p>
@@ -150,7 +150,7 @@ export function BookingWizard() {
                 onSelect={(date) => dispatch({ type: "pickDate", date })}
               />
               {!availability.data.some((d) => d.state === "open") && (
-                <p className="mt-5 rounded-2xl bg-warning-soft px-4 py-3 text-[15px] text-warning-foreground">
+                <p className="mt-5 rounded-2xl bg-warning-soft px-4 py-3 text-[0.9375rem] text-warning-foreground">
                   Every Thursday in the next month is full or unavailable right now. New Thursdays open each week, so
                   please check back soon.
                 </p>
@@ -233,7 +233,7 @@ function LostChoiceNotice({
   return (
     <div
       role="status"
-      className="mb-6 flex flex-col gap-3 rounded-2xl bg-warning-soft px-4 py-3.5 text-[15px] text-warning-foreground sm:flex-row sm:items-center sm:justify-between"
+      className="mb-6 flex flex-col gap-3 rounded-2xl bg-warning-soft px-4 py-3.5 text-[0.9375rem] text-warning-foreground sm:flex-row sm:items-center sm:justify-between"
     >
       <p className="flex gap-2.5">
         <InfoIcon className="mt-0.5 size-5 shrink-0" aria-hidden="true" />

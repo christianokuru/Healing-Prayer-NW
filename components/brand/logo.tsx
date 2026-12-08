@@ -31,7 +31,7 @@ export function LogoMark({ className, tone = "solid" }: { className?: string; to
         className
       )}
     >
-      <LeafIcon className="size-[22px]" />
+      <LeafIcon className="size-[1.375rem]" />
     </span>
   )
 }
@@ -52,7 +52,7 @@ export function Logo({ href = "/", tone = "dark", subtitle = MINISTRY.tagline, s
       <span className="flex flex-col leading-tight">
         <span
           className={cn(
-            "font-heading text-[19px] font-medium tracking-tight",
+            "font-heading text-[1.1875rem] font-medium tracking-tight",
             tone === "light" ? "text-white" : "text-foreground"
           )}
         >
@@ -61,7 +61,7 @@ export function Logo({ href = "/", tone = "dark", subtitle = MINISTRY.tagline, s
         {subtitle && (
           <span
             className={cn(
-              "text-[11px] font-medium tracking-[0.06em] uppercase",
+              "text-[0.6875rem] font-medium tracking-[0.06em] uppercase",
               tone === "light" ? "text-white/70" : "text-muted-foreground"
             )}
           >

@@ -34,7 +34,7 @@ export function AttendanceCard({ days, now }: { days: AttendanceDay[]; now: Date
           <ClipboardCheckIcon className="size-5" aria-hidden="true" />
         </span>
         <div className="min-w-0">
-          <h3 id="attendance-title" className="font-heading text-[22px] leading-tight font-medium">
+          <h3 id="attendance-title" className="font-heading text-[1.375rem] leading-tight font-medium">
             Mark attendance
           </h3>
           <p className="mt-1 text-sm text-muted-foreground">{summary}</p>

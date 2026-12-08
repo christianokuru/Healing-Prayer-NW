@@ -69,7 +69,7 @@ export function PersonPanel({ personId }: { personId: string | null }) {
         ].map(([label, value]) => (
           <div key={label as string} className="rounded-xl bg-surface-muted px-3 py-2.5">
             <dt className="text-xs text-muted-foreground">{label}</dt>
-            <dd className="mt-0.5 text-[15px] font-semibold">{value}</dd>
+            <dd className="mt-0.5 text-[0.9375rem] font-semibold">{value}</dd>
           </div>
         ))}
       </dl>
@@ -84,13 +84,13 @@ export function PersonPanel({ personId }: { personId: string | null }) {
           {timeline.map((b) => (
             <li key={b.id} className="relative py-3 pl-5">
               <span className="absolute top-[18px] -left-[7px] size-3 rounded-full border-2 border-card bg-primary" aria-hidden="true" />
-              <div className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-2 text-[0.8125rem] font-medium text-muted-foreground">
                 {fmt.dayMonthYear(b.slotStart)}
                 <StatusBadge status={adminStatus(b, now)} label={adminStatusLabel(adminStatus(b, now))} size="sm" />
               </div>
-              <p className="mt-1 font-heading text-[16px] leading-relaxed text-[#22364b]">“{b.prayerPoints}”</p>
+              <p className="mt-1 font-heading text-[1rem] leading-relaxed text-[#22364b]">“{b.prayerPoints}”</p>
               {b.followUpSentAt && (
-                <p className="mt-1 text-[13px] text-muted-foreground">You emailed them on {fmt.dayMonth(b.followUpSentAt)}.</p>
+                <p className="mt-1 text-[0.8125rem] text-muted-foreground">You emailed them on {fmt.dayMonth(b.followUpSentAt)}.</p>
               )}
             </li>
           ))}

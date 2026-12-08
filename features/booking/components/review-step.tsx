@@ -14,7 +14,7 @@ interface ReviewStepProps {
 function Row({ label, children, onEdit }: { label: string; children: ReactNode; onEdit?: () => void }) {
   return (
     <div className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 border-b border-border py-4 last:border-b-0 sm:grid-cols-[160px_1fr_auto]">
-      <dt className="text-sm text-muted-foreground sm:text-[15px]">{label}</dt>
+      <dt className="text-sm text-muted-foreground sm:text-[0.9375rem]">{label}</dt>
       <dd className="col-span-2 row-start-2 font-medium break-words sm:col-span-1 sm:row-start-auto">{children}</dd>
       {onEdit ? (
         <button
@@ -55,12 +55,12 @@ export function ReviewStep({ slotStart, details, onEdit }: ReviewStepProps) {
           {details.phone.trim()}
         </Row>
         <Row label="Prayer points" onEdit={editDetails}>
-          <span className="font-heading text-[17px] leading-relaxed font-normal whitespace-pre-line">
+          <span className="font-heading text-[1.0625rem] leading-relaxed font-normal whitespace-pre-line">
             “{details.prayerPoints.trim()}”
           </span>
         </Row>
       </dl>
-      <p className="mt-4 text-[15px] text-muted-foreground">
+      <p className="mt-4 text-[0.9375rem] text-muted-foreground">
         Your time is held for you while the prayer minister reviews your request. You&apos;ll get an email either way.
       </p>
     </div>

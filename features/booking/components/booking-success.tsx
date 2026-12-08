@@ -24,11 +24,11 @@ export function BookingSuccess({ result }: { result: CreatedBooking }) {
       <span className="mx-auto mb-5 flex size-[72px] items-center justify-center rounded-full bg-primary-soft text-primary-strong">
         <CheckIcon className="size-9" strokeWidth={2.4} aria-hidden="true" />
       </span>
-      <h1 className="font-heading text-[32px] leading-tight font-medium md:text-[38px]">Your request has been sent</h1>
-      <p className="mx-auto mt-3 max-w-md text-[17px] text-[#405468]">
+      <h1 className="font-heading text-[2rem] leading-tight font-medium md:text-[2.375rem]">Your request has been sent</h1>
+      <p className="mx-auto mt-3 max-w-md text-[1.0625rem] text-[#405468]">
         {fmt.dateLong(booking.slotStart)} at {fmt.time(booking.slotStart)} is held for you, {booking.fullName.split(" ")[0]}.
       </p>
-      <p className="mx-auto mt-4 flex max-w-md items-start justify-center gap-2 rounded-2xl bg-surface-muted px-4 py-3 text-left text-[15px] text-[#3a4f66]">
+      <p className="mx-auto mt-4 flex max-w-md items-start justify-center gap-2 rounded-2xl bg-surface-muted px-4 py-3 text-left text-[0.9375rem] text-[#3a4f66]">
         <MailIcon className="mt-0.5 size-[18px] shrink-0" aria-hidden="true" />
         <span>
           We&apos;ve emailed <strong className="text-foreground">{booking.email}</strong> with a link to view or cancel
@@ -64,7 +64,7 @@ export function BookingSuccess({ result }: { result: CreatedBooking }) {
         </Button>
       </div>
       {isMockApi && (
-        <p className="mx-auto mt-6 max-w-md text-[13px] text-muted-foreground">
+        <p className="mx-auto mt-6 max-w-md text-[0.8125rem] text-muted-foreground">
           Demo mode: no email is really sent. Use “View my booking” to see the page the email link opens.
         </p>
       )}

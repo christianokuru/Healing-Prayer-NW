@@ -27,7 +27,7 @@ export function BottomNav({ items, className, label }: { items: NavItem[]; class
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative flex h-16 flex-col items-center justify-center gap-1 text-[11.5px] font-medium transition-colors",
+                  "relative flex h-16 flex-col items-center justify-center gap-1 text-[0.71875rem] font-medium transition-colors",
                   active ? "text-primary-strong" : "text-[#526579] hover:text-foreground"
                 )}
               >
@@ -39,7 +39,7 @@ export function BottomNav({ items, className, label }: { items: NavItem[]; class
                 >
                   <Icon className="size-[21px]" strokeWidth={active ? 2.2 : 1.9} aria-hidden="true" />
                   {!!item.badge && (
-                    <span className="absolute -top-1 right-2 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-warning px-1 text-[11px] font-bold text-[#3a2800]">
+                    <span className="absolute -top-1 right-2 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-warning px-1 text-[0.6875rem] font-bold text-[#3a2800]">
                       {item.badge}
                     </span>
                   )}

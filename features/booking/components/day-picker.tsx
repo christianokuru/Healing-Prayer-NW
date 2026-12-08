@@ -53,7 +53,7 @@ export function DayPicker({ days, selected, onSelect }: DayPickerProps) {
             <span className="text-xs font-semibold tracking-[0.06em] uppercase">
               {fmt.weekdayShort(date)} · {fmt.monthShort(date)}
             </span>
-            <span className="font-heading text-[40px] leading-none font-medium">{fmt.dayNumber(date)}</span>
+            <span className="font-heading text-[2.5rem] leading-none font-medium">{fmt.dayNumber(date)}</span>
             <span
               className={cn(
                 "mt-auto text-sm font-semibold",
@@ -62,7 +62,7 @@ export function DayPicker({ days, selected, onSelect }: DayPickerProps) {
             >
               {d.note}
             </span>
-            <span className="text-[13px] text-[#526579]">{d.sub}</span>
+            <span className="text-[0.8125rem] text-[#526579]">{d.sub}</span>
           </button>
         )
       })}

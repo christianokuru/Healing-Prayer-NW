@@ -27,7 +27,7 @@ export function NoteItem({ note, hidePerson }: NoteItemProps) {
 
   return (
     <article className="rounded-2xl border border-border bg-card p-4">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted-foreground">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.8125rem] text-muted-foreground">
         <time dateTime={note.createdAt}>{fmt.dayMonthYear(note.createdAt)}</time>
         {edited && <span>· edited</span>}
         {!hidePerson && note.personId && note.personName && (

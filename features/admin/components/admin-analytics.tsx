@@ -34,11 +34,11 @@ function MonthlyBars({ monthly }: { monthly: AnalyticsSummary["monthly"] }) {
                 style={{ height: `${m.capacity ? (m.held / m.capacity) * 100 : 0}%` }}
               />
             </div>
-            <span className="text-xs text-muted-foreground sm:text-[13px]">{m.label}</span>
+            <span className="text-xs text-muted-foreground sm:text-[0.8125rem]">{m.label}</span>
           </div>
         ))}
       </div>
-      <figcaption className="mt-3 text-[13px] text-muted-foreground">
+      <figcaption className="mt-3 text-[0.8125rem] text-muted-foreground">
         Dark bars show sessions held; the track behind shows available slots. The current month is lighter while it is
         still in progress.
       </figcaption>
@@ -163,7 +163,7 @@ export function AdminAnalytics() {
                   <InitialsAvatar name={p.fullName} />
                   <span className="min-w-0">
                     <span className="block truncate font-semibold">{p.fullName}</span>
-                    <span className="block text-[13px] text-muted-foreground">
+                    <span className="block text-[0.8125rem] text-muted-foreground">
                       {p.completedCount} {p.completedCount === 1 ? "visit" : "visits"}
                     </span>
                   </span>

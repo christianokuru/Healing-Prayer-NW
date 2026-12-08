@@ -131,6 +131,24 @@
     @apply bg-background text-foreground antialiased;
     font-feature-settings: "cv11", "ss01";
   }
+
+  /*
+   * Phones: everything (text, buttons, the logo, spacing) is sized in rem,
+   * so one smaller root size scales the whole page down a little.
+   * Larger screens keep the browser's 16px.
+   */
+  @media (width < 40rem) {
+    html {
+      font-size: 90.625%; /* 14.5px */
+    }
+
+    /* iPhones zoom the page when a field's text is under 16px, so fields keep 16px. */
+    input,
+    textarea,
+    select {
+      font-size: 16px !important;
+    }
+  }
   ::selection {
     background: color-mix(in oklab, var(--primary) 22%, transparent);
   }

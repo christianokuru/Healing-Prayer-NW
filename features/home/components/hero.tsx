@@ -27,7 +27,7 @@ export function Hero() {
           </p>
           <h1
             id="hero-title"
-            className="mt-6 font-heading text-[44px] leading-[1.04] font-medium tracking-[-0.02em] text-foreground md:text-[66px]"
+            className="mt-6 font-heading text-[2.75rem] leading-[1.04] font-medium tracking-[-0.02em] text-foreground md:text-[4.125rem]"
           >
             Christ, our{" "}
             <span className="relative whitespace-nowrap text-primary">
@@ -66,7 +66,7 @@ export function Hero() {
               What to expect
             </Button>
           </div>
-          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2.5 text-[15px] font-medium text-[#3a4f66]">
+          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2.5 text-[0.9375rem] font-medium text-[#3a4f66]">
             {REASSURANCES.map((item) => (
               <li key={item} className="flex items-center gap-2">
                 <span className="flex size-5 items-center justify-center rounded-full bg-white text-primary ring-1 ring-sand">
@@ -91,7 +91,7 @@ export function Hero() {
           </div>
           <figure className="relative -mt-16 ml-4 max-w-[330px] rounded-3xl bg-white p-6 shadow-[0_24px_50px_-28px_rgba(13,47,92,0.55)] sm:ml-auto sm:-mr-4 lg:absolute lg:bottom-10 lg:-left-14 lg:m-0">
             <QuoteIcon className="size-7 text-gold" aria-hidden="true" />
-            <blockquote className="mt-2 font-heading text-[20px] leading-snug text-[#142a40] italic">
+            <blockquote className="mt-2 font-heading text-[1.25rem] leading-snug text-[#142a40] italic">
               “{verse.text}”
             </blockquote>
             <figcaption className="mt-3 text-sm font-semibold tracking-[0.1em] text-gold-strong uppercase">

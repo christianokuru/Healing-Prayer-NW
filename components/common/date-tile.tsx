@@ -28,8 +28,8 @@ export function DateTile({
       )}
       aria-hidden="true"
     >
-      <span className="text-[11px] font-semibold tracking-[0.06em] uppercase">{fmt.monthShort(iso)}</span>
-      <span className="mt-1 font-heading text-[26px] font-medium">{fmt.dayNumber(iso)}</span>
+      <span className="text-[0.6875rem] font-semibold tracking-[0.06em] uppercase">{fmt.monthShort(iso)}</span>
+      <span className="mt-1 font-heading text-[1.625rem] font-medium">{fmt.dayNumber(iso)}</span>
     </span>
   )
 }

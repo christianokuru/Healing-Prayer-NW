@@ -41,7 +41,7 @@ export function RequestCard({ booking, now }: { booking: AdminBooking; now: Date
         <InitialsAvatar name={booking.visitor.fullName} />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-[17px] font-semibold">{booking.visitor.fullName}</h3>
+            <h3 className="text-[1.0625rem] font-semibold">{booking.visitor.fullName}</h3>
             <ToneBadge tone={URGENCY_TONE[urgency]}>{relativeDays(booking.slotStart, now)}</ToneBadge>
             {booking.mode === "online" && (
               <ToneBadge tone="info" icon={VideoIcon}>
@@ -56,7 +56,7 @@ export function RequestCard({ booking, now }: { booking: AdminBooking; now: Date
         </div>
       </div>
 
-      <blockquote className="mt-3.5 rounded-2xl bg-[#f4f8fc] px-4 py-3 font-heading text-[17px] leading-relaxed text-[#22364b]">
+      <blockquote className="mt-3.5 rounded-2xl bg-[#f4f8fc] px-4 py-3 font-heading text-[1.0625rem] leading-relaxed text-[#22364b]">
         {booking.prayerPoints}
       </blockquote>
 

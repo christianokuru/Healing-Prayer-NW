@@ -3,6 +3,7 @@ import { Inter, Newsreader } from "next/font/google"
 
 import { AppProviders } from "@/components/providers/app-providers"
 import { MINISTRY } from "@/lib/config/ministry"
+import { SHARE_IMAGE, SITE_DESCRIPTION, SITE_URL } from "@/lib/seo"
 
 import "lenis/dist/lenis.css"
 import "./globals.css"
@@ -21,12 +22,21 @@ const newsreader = Newsreader({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: MINISTRY.name,
     template: `%s · ${MINISTRY.name}`,
   },
-  description:
-    "Book a free, 30-minute prayer session with the Healing Prayer Northwest prayer ministry in Calgary.",
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    locale: "en_CA",
+    siteName: MINISTRY.name,
+    title: MINISTRY.name,
+    description: SITE_DESCRIPTION,
+    images: [SHARE_IMAGE],
+  },
+  twitter: { card: "summary_large_image", images: [SHARE_IMAGE] },
   applicationName: MINISTRY.name,
   appleWebApp: {
     capable: true,

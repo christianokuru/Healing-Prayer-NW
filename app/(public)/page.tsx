@@ -1,13 +1,20 @@
 import type { Metadata } from "next"
 
 import { HomePage } from "@/features/home/components/home-page"
+import { jsonLdString, ministryJsonLd, publicPageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: { absolute: "Healing Prayer Northwest · Free healing prayer in Calgary" },
-  description:
-    "Free, 30-minute healing prayer sessions every Thursday evening at Alberta Bible College, Calgary. Experience God's love, feel the power of prayer, and be set free.",
-}
+export const metadata: Metadata = publicPageMetadata({
+  title: "Healing Prayer Northwest · Free healing prayer in Calgary",
+  absoluteTitle: true,
+  path: "/",
+})
 
 export default function Page() {
-  return <HomePage />
+  return (
+    <>
+      {/* Who the ministry is, where and when it meets, for search engines. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(ministryJsonLd()) }} />
+      <HomePage />
+    </>
+  )
 }

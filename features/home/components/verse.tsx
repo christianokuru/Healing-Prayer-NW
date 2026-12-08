@@ -1,6 +1,6 @@
 import { cn } from "cn"
 
-import { TRANSLATION, type Scripture } from "../scripture"
+import type { Scripture } from "../scripture"
 
 interface VerseProps {
   verse: Scripture
@@ -31,10 +31,7 @@ export function Verse({ verse, className, size = "md", align = "center", tone = 
           onDark ? "text-gold" : "text-gold-strong"
         )}
       >
-        {verse.reference}{" "}
-        <span className={cn("font-normal normal-case", onDark ? "text-white/70" : "text-muted-foreground")}>
-          ({TRANSLATION})
-        </span>
+        {verse.reference}
       </figcaption>
     </figure>
   )

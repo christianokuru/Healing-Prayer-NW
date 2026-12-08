@@ -3,16 +3,16 @@ import Image from "next/image"
 import Link from "next/link"
 
 import { Button } from "@/components/ui/button"
-import { SCHEDULE } from "@/lib/config/ministry"
+import { MINISTRY, SCHEDULE } from "@/lib/config/ministry"
 
 import { PHOTOS } from "../photos"
 import { SCRIPTURE } from "../scripture"
 
 const REASSURANCES = ["Always free", "No account needed", "In person or by Zoom"]
 
-/** First thing anyone sees: a warm welcome, one clear invitation, and Matthew 11:28. */
+/** First thing anyone sees: Christ, our Healer, one clear invitation, and Galatians 5:1. */
 export function Hero() {
-  const verse = SCRIPTURE.welcome
+  const verse = SCRIPTURE.freedom
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-primary-soft/55">
       {/* Soft light shapes behind the words: decoration only. */}
@@ -29,9 +29,9 @@ export function Hero() {
             id="hero-title"
             className="mt-6 font-heading text-[44px] leading-[1.04] font-medium tracking-[-0.02em] text-foreground md:text-[66px]"
           >
-            Come as you are, and be{" "}
+            Christ, our{" "}
             <span className="relative whitespace-nowrap text-primary">
-              prayed for
+              Healer
               <svg
                 aria-hidden="true"
                 viewBox="0 0 220 14"
@@ -44,8 +44,8 @@ export function Hero() {
             .
           </h1>
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-[#405468] md:text-xl">
-            Free, 30-minute healing prayer sessions with a small, caring team who will listen and pray with you, gently
-            and in confidence.
+            {MINISTRY.name} is a prayer ministry that moves in the anointing of the Holy Spirit to bring healing and
+            wholeness to those who need the power of prayer to heal them.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Button
@@ -92,7 +92,7 @@ export function Hero() {
           <figure className="relative -mt-16 ml-4 max-w-[330px] rounded-3xl bg-white p-6 shadow-[0_24px_50px_-28px_rgba(13,47,92,0.55)] sm:ml-auto sm:-mr-4 lg:absolute lg:bottom-10 lg:-left-14 lg:m-0">
             <QuoteIcon className="size-7 text-gold" aria-hidden="true" />
             <blockquote className="mt-2 font-heading text-[20px] leading-snug text-[#142a40] italic">
-              {verse.text}
+              “{verse.text}”
             </blockquote>
             <figcaption className="mt-3 text-sm font-semibold tracking-[0.1em] text-gold-strong uppercase">
               {verse.reference}

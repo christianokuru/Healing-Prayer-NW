@@ -1,5 +1,5 @@
 /**
- * Scripture used on the home page, from the King James Version (public domain).
+ * Scripture on the home page, worded exactly as the ministry gave it.
  * Change or add verses here; every section reads from this file.
  */
 export interface Scripture {
@@ -7,22 +7,18 @@ export interface Scripture {
   reference: string
 }
 
-const KJV = (text: string, reference: string): Scripture => ({ text, reference })
+const verse = (text: string, reference: string): Scripture => ({ text, reference })
 
 export const SCRIPTURE = {
-  welcome: KJV(
-    "Come unto me, all ye that labour and are heavy laden, and I will give you rest.",
-    "Matthew 11:28"
+  freedom: verse("It is for freedom that Christ has set us free.", "Galatians 5:1"),
+  stripes: verse("By His stripes we are healed.", "Isaiah 53:5"),
+  brokenhearted: verse(
+    "He came to heal the brokenhearted, proclaim freedom to the captives, and open the prison door to those who are bound.",
+    "Isaiah 61:1"
   ),
-  brokenHearted: KJV("He healeth the broken in heart, and bindeth up their wounds.", "Psalm 147:3"),
-  prayOneForAnother: KJV("Pray one for another, that ye may be healed.", "James 5:16"),
-  fearNot: KJV(
-    "Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee.",
-    "Isaiah 41:10"
+  forgives: verse(
+    "He forgives all your iniquities, heals all your diseases, and redeems your life from destruction.",
+    "Psalm 103:3-5"
   ),
-  restore: KJV("For I will restore health unto thee, and I will heal thee of thy wounds, saith the LORD.", "Jeremiah 30:17"),
-  near: KJV("The LORD is nigh unto them that are of a broken heart.", "Psalm 34:18"),
-  shepherd: KJV("The LORD is my shepherd; I shall not want. He restoreth my soul.", "Psalm 23:1, 3"),
+  sameForever: verse("Jesus Christ is the same yesterday, today and forever.", "Hebrews 13:8"),
 } as const
-
-export const TRANSLATION = "KJV"

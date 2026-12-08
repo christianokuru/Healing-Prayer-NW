@@ -1,17 +1,20 @@
 import {
   ArrowRightIcon,
+  BookOpenIcon,
+  BrainIcon,
   CalendarDaysIcon,
   CalendarHeartIcon,
   ClockIcon,
+  EarIcon,
   HandHeartIcon,
+  HeartCrackIcon,
   HeartHandshakeIcon,
   LockKeyholeIcon,
-  MailCheckIcon,
   MapPinIcon,
   NavigationIcon,
   QuoteIcon,
-  SparklesIcon,
-  SunriseIcon,
+  StethoscopeIcon,
+  UnlockIcon,
   UsersIcon,
   VideoIcon,
   type LucideIcon,
@@ -105,75 +108,64 @@ export function FactsStrip() {
   )
 }
 
-/* ---------- What people may be carrying ---------- */
+/* ---------- Who we pray for ---------- */
 
-const BURDENS: { icon: LucideIcon; title: string; body: string }[] = [
+const NEEDS: { icon: LucideIcon; title: string; body: string }[] = [
+  {
+    icon: HeartCrackIcon,
+    title: "Emotional pain",
+    body: "Anxiety, depression, trauma, rejection, fear, and wounds of the heart.",
+  },
+  {
+    icon: UnlockIcon,
+    title: "Spiritual oppression",
+    body: "Those seeking freedom from sin and the things that hold them captive.",
+  },
+  {
+    icon: BrainIcon,
+    title: "Mental strongholds",
+    body: "Those who need to renew their mind in the truth of Jesus Christ.",
+  },
   {
     icon: HandHeartIcon,
-    title: "Waiting on healing",
-    body: "Living with pain, illness or a diagnosis that weighs on you and the people you love.",
-  },
-  {
-    icon: SunriseIcon,
-    title: "Grieving or weary",
-    body: "Carrying loss, anxiety or a long, hard season that has left you tired inside.",
-  },
-  {
-    icon: HeartHandshakeIcon,
-    title: "Hurting in relationships",
-    body: "Hoping for peace at home, forgiveness, or restoration with someone close to you.",
-  },
-  {
-    icon: SparklesIcon,
-    title: "Longing for God's nearness",
-    body: "Wanting to feel His presence again, or simply wanting someone to pray with you.",
+    title: "Physical illness",
+    body: "Sickness, pain and conditions that need God’s healing touch.",
   },
 ]
 
-export function CarryingSection() {
+export function WhoWePrayForSection() {
   return (
-    <section aria-labelledby="carrying-title" className="bg-cream px-5 py-20 md:px-8 md:py-28">
+    <section aria-labelledby="pray-for-title" className="bg-cream px-5 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-6xl">
-        <div className="mx-auto max-w-2xl text-center">
+        <div className="mx-auto max-w-3xl text-center">
           <div className="flex justify-center">
             <Eyebrow>You are not alone</Eyebrow>
           </div>
-          <SectionTitle id="carrying-title">Is something weighing on your heart?</SectionTitle>
+          <SectionTitle id="pray-for-title">
+            Are you struggling to find freedom in your thought life and emotions?
+          </SectionTitle>
           <p className="mt-5 text-lg leading-relaxed text-[#405468]">
-            Whatever you are facing, you don&apos;t have to carry it by yourself. We would be honoured to listen, and to
-            pray with you.
+            Do you have negative behaviours that you are not able to stop? Is your body in need of physical healing?
           </p>
         </div>
 
         <div className="mt-14 grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-8">
-          <div className="relative min-h-[340px] overflow-hidden rounded-[28px] shadow-[0_36px_70px_-40px_rgba(13,47,92,0.55)]">
-            <Image
-              src={PHOTOS.hero.src}
-              alt={PHOTOS.hero.alt}
-              fill
-              sizes="(min-width: 1024px) 460px, 100vw"
-              className="object-cover"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-primary-deep/90 via-primary-deep/25 to-transparent"
-            />
-            <div className="absolute inset-x-0 bottom-0 p-7">
-              <Verse verse={SCRIPTURE.near} align="left" tone="dark" />
-            </div>
+          <RoundedPhoto photo={PHOTOS.hero} sizes="(min-width: 1024px) 460px, 100vw" className="min-h-[340px]" />
+          <div>
+            <h3 className="mb-5 font-heading text-[28px] leading-tight font-medium">Who we pray for</h3>
+            <ul className="grid gap-4 sm:grid-cols-2">
+              {NEEDS.map(({ icon, title, body }) => (
+                <li
+                  key={title}
+                  className="rounded-[24px] border border-sand bg-white p-6 transition-shadow hover:shadow-[0_20px_40px_-30px_rgba(13,47,92,0.45)]"
+                >
+                  <IconBadge icon={icon} />
+                  <h4 className="mt-5 font-heading text-[23px] leading-tight font-medium">{title}</h4>
+                  <p className="mt-2 text-base leading-relaxed text-[#46596d]">{body}</p>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="grid gap-4 sm:grid-cols-2">
-            {BURDENS.map(({ icon, title, body }) => (
-              <li
-                key={title}
-                className="rounded-[24px] border border-sand bg-white p-6 transition-shadow hover:shadow-[0_20px_40px_-30px_rgba(13,47,92,0.45)]"
-              >
-                <IconBadge icon={icon} />
-                <h3 className="mt-5 font-heading text-[23px] leading-tight font-medium">{title}</h3>
-                <p className="mt-2 text-base leading-relaxed text-[#46596d]">{body}</p>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>
@@ -185,23 +177,23 @@ export function CarryingSection() {
 const STEPS = [
   {
     icon: CalendarHeartIcon,
-    title: "Choose a Thursday",
-    body: "Pick an open evening up to a month ahead. Just your name, email, phone and what you'd like prayer for.",
+    title: "Book a Thursday",
+    body: "Choose an open evening up to a month ahead. We’ll email you to confirm, with a reminder the day before.",
   },
   {
-    icon: MailCheckIcon,
-    title: "We'll email you",
-    body: "The prayer minister reviews each request personally and emails to confirm, with a reminder the day before.",
+    icon: UsersIcon,
+    title: "Met by a small team",
+    body: "Each person is met by a small prayer team of two or three.",
   },
   {
-    icon: MapPinIcon,
-    title: "Come and be welcomed",
-    body: `Arrive at ${MINISTRY.location.name} a few minutes early. Someone will greet you and show you where to go.`,
+    icon: EarIcon,
+    title: "Listening to God",
+    body: "The team first quiets themselves and asks the Holy Spirit for revelation, listening for what God wants to say and do.",
   },
   {
     icon: HandHeartIcon,
-    title: "Pray together",
-    body: "A gentle, unhurried 30 minutes with two or three prayer ministers. Share as much or as little as you like.",
+    title: "Spirit-led prayer",
+    body: "They then pray Spirit-led prayers over the person, covering them in the love of God.",
   },
 ]
 
@@ -212,9 +204,9 @@ export function ExpectSection() {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <Eyebrow>What to expect</Eyebrow>
-            <SectionTitle id="expect-title">Simple, gentle and always free</SectionTitle>
+            <SectionTitle id="expect-title">Prayer led by the Holy Spirit</SectionTitle>
             <p className="mt-5 text-lg leading-relaxed text-[#405468]">
-              There is nothing to prepare and nothing to pay. Come as you are, and we will meet you there.
+              Sessions last about 30 minutes. Everything shared in the room is kept strictly confidential.
             </p>
           </div>
           <Button
@@ -264,30 +256,33 @@ export function ScriptureBand() {
         className="-z-20 object-cover object-[center_60%]"
       />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-primary-deep/75" />
-      <div className="mx-auto max-w-3xl">
-        <Verse verse={SCRIPTURE.brokenHearted} size="lg" tone="dark" />
+      <div className="mx-auto max-w-3xl text-center">
+        <Verse verse={SCRIPTURE.sameForever} size="lg" tone="dark" />
+        <p className="mt-8 font-heading text-[28px] leading-tight font-medium text-white md:text-[40px]">
+          And He still heals today!
+        </p>
       </div>
     </section>
   )
 }
 
-/* ---------- A safe place ---------- */
+/* ---------- Our role ---------- */
 
-const PROMISES: { icon: LucideIcon; title: string; body: string }[] = [
+const ROLE: { icon: LucideIcon; title: string; body: string }[] = [
   {
     icon: LockKeyholeIcon,
-    title: "Held in confidence",
-    body: "What you share stays with the prayer team and is treated with care and discretion.",
+    title: "Strictly confidential",
+    body: "Everything shared in the room is kept strictly confidential.",
   },
   {
-    icon: UsersIcon,
-    title: "Everyone is welcome",
-    body: "Whatever your church, background or age, there is a place for you.",
+    icon: BookOpenIcon,
+    title: "Scripture and encouragement",
+    body: "As the Spirit leads, the team may share scripture, wisdom, and encouragement during the session.",
   },
   {
-    icon: HeartHandshakeIcon,
-    title: "No pressure",
-    body: "We pray with you, never at you. You can pause or stop at any time.",
+    icon: StethoscopeIcon,
+    title: "Alongside your care",
+    body: "We are not counsellors, and prayer is not a substitute for medical or professional care.",
   },
   {
     icon: VideoIcon,
@@ -296,9 +291,9 @@ const PROMISES: { icon: LucideIcon; title: string; body: string }[] = [
   },
 ]
 
-export function SafePlaceSection() {
+export function OurRoleSection() {
   return (
-    <section aria-labelledby="safe-title" className="bg-cream px-5 py-20 md:px-8 md:py-28">
+    <section aria-labelledby="role-title" className="bg-cream px-5 py-20 md:px-8 md:py-28">
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <RoundedPhoto
           photo={PHOTOS.prayingHands}
@@ -306,10 +301,10 @@ export function SafePlaceSection() {
           className="aspect-[4/3] lg:order-2 lg:aspect-[4/5]"
         />
         <div>
-          <Eyebrow>A safe place</Eyebrow>
-          <SectionTitle id="safe-title">You will be cared for, not judged</SectionTitle>
+          <Eyebrow>Our role</Eyebrow>
+          <SectionTitle id="role-title">What we are, and what we are not</SectionTitle>
           <ul className="mt-10 grid gap-8 sm:grid-cols-2">
-            {PROMISES.map(({ icon, title, body }) => (
+            {ROLE.map(({ icon, title, body }) => (
               <li key={title}>
                 <IconBadge icon={icon} />
                 <h3 className="mt-4 font-heading text-[21px] leading-tight font-medium">{title}</h3>
@@ -318,8 +313,7 @@ export function SafePlaceSection() {
             ))}
           </ul>
           <p className="mt-10 rounded-2xl border border-sand bg-white px-5 py-4 text-[15px] leading-relaxed text-[#405468]">
-            Prayer is offered alongside, never instead of, medical and professional care. Please keep seeing your
-            doctor and care team.
+            Please keep seeing your doctor and care team.
           </p>
         </div>
       </div>
@@ -327,18 +321,18 @@ export function SafePlaceSection() {
   )
 }
 
-/* ---------- A few promises from scripture ---------- */
+/* ---------- The biblical truths the ministry stands on ---------- */
 
 export function ScriptureTrio() {
-  const verses = [SCRIPTURE.fearNot, SCRIPTURE.restore, SCRIPTURE.shepherd]
+  const verses = [SCRIPTURE.stripes, SCRIPTURE.brokenhearted, SCRIPTURE.forgives]
   return (
-    <section aria-labelledby="promises-title" className="bg-white px-5 py-20 md:px-8 md:py-28">
+    <section aria-labelledby="truths-title" className="bg-white px-5 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
           <div className="flex justify-center">
-            <Eyebrow>From God&apos;s word</Eyebrow>
+            <Eyebrow>Our foundation</Eyebrow>
           </div>
-          <SectionTitle id="promises-title">Promises to hold on to</SectionTitle>
+          <SectionTitle id="truths-title">Our ministry is based on these biblical truths</SectionTitle>
         </div>
         <ul className="mt-12 grid gap-5 md:grid-cols-3">
           {verses.map((verse) => (
@@ -353,12 +347,50 @@ export function ScriptureTrio() {
   )
 }
 
+/* ---------- Testimonies ---------- */
+
+const TESTIMONIES = [
+  "After being prayed for, I could feel the love of God for the very first time.",
+  "I was powerfully healed from anxiety and depression.",
+  "Received my salvation!",
+]
+
+export function TestimoniesSection() {
+  return (
+    <section aria-labelledby="testimonies-title" className="bg-cream px-5 py-20 md:px-8 md:py-28">
+      <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-2xl text-center">
+          <div className="flex justify-center">
+            <Eyebrow>Testimonies</Eyebrow>
+          </div>
+          <SectionTitle id="testimonies-title">What God has done</SectionTitle>
+        </div>
+        <ul className="mt-12 grid gap-5 md:grid-cols-3">
+          {TESTIMONIES.map((text) => (
+            <li key={text}>
+              <figure className="flex h-full flex-col rounded-[24px] border border-sand bg-white p-7">
+                <QuoteIcon className="size-8 text-gold" aria-hidden="true" />
+                <blockquote className="mt-3 flex-1 font-heading text-[22px] leading-snug text-[#142a40] italic">
+                  “{text}”
+                </blockquote>
+                <figcaption className="mt-5 text-sm font-semibold tracking-[0.1em] text-gold-strong uppercase">
+                  Someone we prayed with
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
 /* ---------- Where and when ---------- */
 
 export function VisitSection() {
   const { location } = MINISTRY
   return (
-    <section id="visit" aria-labelledby="visit-title" className="scroll-mt-20 bg-cream px-5 py-20 md:px-8 md:py-28">
+    <section id="visit" aria-labelledby="visit-title" className="scroll-mt-20 bg-white px-5 py-20 md:px-8 md:py-28">
       <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2 md:gap-16">
         <div>
           <Eyebrow>Where we meet</Eyebrow>
@@ -443,13 +475,14 @@ export function ClosingInvitation() {
         <LeafIcon className="pointer-events-none absolute -bottom-16 -left-12 size-56 -scale-x-100 text-white/[0.05]" />
         <div className="relative mx-auto max-w-2xl">
           <div className="flex justify-center">
-            <Eyebrow onDark>Booking takes two minutes</Eyebrow>
+            <Eyebrow onDark>Don&apos;t wait</Eyebrow>
           </div>
           <h2 id="closing-title" className="font-heading text-[36px] leading-[1.08] font-medium md:text-[52px]">
-            There is a place for you <span className="text-gold">this {SCHEDULE.weekdayName}</span>
+            Experience God&apos;s love. Feel the power of prayer.{" "}
+            <span className="text-gold">Be set free.</span>
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/80">
-            No account and no cost. If you have any questions first, we would love to hear from you.
+            Come and experience the love of God and the freedom you have been longing for.
           </p>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
             <Button

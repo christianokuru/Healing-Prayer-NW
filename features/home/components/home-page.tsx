@@ -1,18 +1,20 @@
 import { Hero } from "./hero"
 import {
-  CarryingSection,
   ClosingInvitation,
   ExpectSection,
   FactsStrip,
-  SafePlaceSection,
+  OurRoleSection,
   ScriptureBand,
   ScriptureTrio,
+  TestimoniesSection,
   VisitSection,
+  WhoWePrayForSection,
 } from "./sections"
 
 /**
- * The public welcome: speaks to what people carry, explains gently what
- * happens and why it's safe, and invites them to book. Scripture throughout.
+ * The public welcome, in the ministry's own words: Christ our Healer, who we
+ * pray for, what happens in a session, our role, the scriptures the ministry
+ * stands on, testimonies, and an invitation to book.
  * Pale blue and white sections alternate; gold is kept for small accents.
  */
 export function HomePage() {
@@ -20,11 +22,12 @@ export function HomePage() {
     <>
       <Hero />
       <FactsStrip />
-      <CarryingSection />
+      <WhoWePrayForSection />
       <ExpectSection />
       <ScriptureBand />
-      <SafePlaceSection />
+      <OurRoleSection />
       <ScriptureTrio />
+      <TestimoniesSection />
       <VisitSection />
       <ClosingInvitation />
     </>

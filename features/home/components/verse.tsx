@@ -5,7 +5,7 @@ import type { Scripture } from "../scripture"
 interface VerseProps {
   verse: Scripture
   className?: string
-  size?: "md" | "lg"
+  size?: "sm" | "md" | "lg"
   align?: "left" | "center"
   /** `dark` for verses set over a photo or the deep blue panels. */
   tone?: "light" | "dark"
@@ -20,7 +20,11 @@ export function Verse({ verse, className, size = "md", align = "center", tone = 
         className={cn(
           "font-heading leading-snug italic",
           onDark ? "text-white" : "text-[#142a40]",
-          size === "lg" ? "text-[1.625rem] md:text-[2.375rem]" : "text-[1.25rem] md:text-[1.4375rem]"
+          size === "lg"
+            ? "text-[1.625rem] md:text-[2.375rem]"
+            : size === "sm"
+              ? "text-[1.125rem] md:text-[1.25rem]"
+              : "text-[1.25rem] md:text-[1.4375rem]"
         )}
       >
         “{verse.text}”

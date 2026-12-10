@@ -1,4 +1,4 @@
-import { ArrowRightIcon, CheckIcon, QuoteIcon } from "lucide-react"
+import { ArrowRightIcon, QuoteIcon } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 
@@ -7,8 +7,6 @@ import { MINISTRY, SCHEDULE } from "@/lib/config/ministry"
 
 import { PHOTOS } from "../photos"
 import { SCRIPTURE } from "../scripture"
-
-const REASSURANCES = ["Always free", "No account needed", "In person or by Zoom"]
 
 /** First thing anyone sees: Christ, our Healer, one clear invitation, and Galatians 5:1. */
 export function Hero() {
@@ -44,8 +42,8 @@ export function Hero() {
             .
           </h1>
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-[#405468] md:text-xl">
-            {MINISTRY.name} is a prayer ministry that moves in the anointing of the Holy Spirit to bring healing and
-            wholeness to those who need the power of prayer to heal them.
+            {MINISTRY.name} is a prayer ministry that moves in the anointing of the Holy Spirit to provide emotional,
+            mental, physical and spiritual healing.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Button
@@ -66,16 +64,6 @@ export function Hero() {
               What to expect
             </Button>
           </div>
-          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2.5 text-[0.9375rem] font-medium text-[#3a4f66]">
-            {REASSURANCES.map((item) => (
-              <li key={item} className="flex items-center gap-2">
-                <span className="flex size-5 items-center justify-center rounded-full bg-white text-primary ring-1 ring-sand">
-                  <CheckIcon className="size-3.5" strokeWidth={3} aria-hidden="true" />
-                </span>
-                {item}
-              </li>
-            ))}
-          </ul>
         </div>
 
         <div className="relative mx-auto w-full max-w-md lg:max-w-none">
@@ -89,12 +77,12 @@ export function Hero() {
               className="object-cover"
             />
           </div>
-          <figure className="relative -mt-16 ml-4 max-w-[330px] rounded-3xl bg-white p-6 shadow-[0_24px_50px_-28px_rgba(13,47,92,0.55)] sm:ml-auto sm:-mr-4 lg:absolute lg:bottom-10 lg:-left-14 lg:m-0">
-            <QuoteIcon className="size-7 text-gold" aria-hidden="true" />
-            <blockquote className="mt-2 font-heading text-[1.25rem] leading-snug text-[#142a40] italic">
+          <figure className="relative -mt-16 ml-4 max-w-[360px] rounded-3xl bg-primary-deep p-7 shadow-[0_28px_56px_-24px_rgba(13,47,92,0.75)] ring-4 ring-white sm:ml-auto sm:-mr-4 lg:absolute lg:bottom-10 lg:-left-16 lg:m-0">
+            <QuoteIcon className="size-8 text-gold" aria-hidden="true" />
+            <blockquote className="mt-3 font-heading text-[1.625rem] leading-snug font-semibold text-white md:text-[1.75rem]">
               “{verse.text}”
             </blockquote>
-            <figcaption className="mt-3 text-sm font-semibold tracking-[0.1em] text-gold-strong uppercase">
+            <figcaption className="mt-4 text-sm font-semibold tracking-[0.1em] text-gold uppercase">
               {verse.reference}
             </figcaption>
           </figure>

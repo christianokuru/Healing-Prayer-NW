@@ -8,7 +8,6 @@ import {
   EarIcon,
   HandHeartIcon,
   HeartCrackIcon,
-  HeartHandshakeIcon,
   LockKeyholeIcon,
   MapPinIcon,
   NavigationIcon,
@@ -47,11 +46,13 @@ function Eyebrow({ children, onDark }: { children: ReactNode; onDark?: boolean }
   )
 }
 
-function SectionTitle({ id, children }: { id: string; children: ReactNode }) {
+function SectionTitle({ id, children, compact }: { id: string; children: ReactNode; compact?: boolean }) {
   return (
     <h2
       id={id}
-      className="font-heading text-[2.125rem] leading-[1.08] font-medium tracking-[-0.015em] text-foreground md:text-[3rem]"
+      className={`font-heading leading-[1.08] font-medium tracking-[-0.015em] text-foreground ${
+        compact ? "text-[1.875rem] md:text-[2.375rem]" : "text-[2.125rem] md:text-[3rem]"
+      }`}
     >
       {children}
     </h2>
@@ -82,19 +83,18 @@ function IconBadge({ icon: Icon }: { icon: LucideIcon }) {
 export function FactsStrip() {
   const facts: { icon: LucideIcon; title: string; body: string }[] = [
     { icon: CalendarDaysIcon, title: `Every ${SCHEDULE.weekdayName}`, body: SCHEDULE.hoursLabel },
-    { icon: ClockIcon, title: "30 minutes", body: "Gentle and unhurried" },
+    { icon: ClockIcon, title: "30 minutes", body: "Compassionate and confidential" },
     { icon: MapPinIcon, title: MINISTRY.location.name, body: "Calgary, or by Zoom" },
-    { icon: HeartHandshakeIcon, title: "Always free", body: "No account, no cost" },
   ]
   return (
     <section aria-label="At a glance" className="border-y border-sand bg-white">
-      <ul className="mx-auto grid max-w-6xl grid-cols-2 px-5 md:px-8 lg:grid-cols-4">
+      <ul className="mx-auto grid max-w-6xl px-5 sm:grid-cols-3 md:px-8">
         {facts.map(({ icon: Icon, title, body }, i) => (
           <li
             key={title}
-            className={`flex items-center gap-3 py-6 pr-2 sm:gap-4 lg:py-8 ${i > 0 ? "lg:border-l lg:border-sand lg:pl-8" : ""} ${
-              i % 2 === 1 ? "pl-4 max-lg:border-l max-lg:border-sand" : ""
-            } ${i < 2 ? "max-lg:border-b max-lg:border-sand" : ""}`}
+            className={`flex items-center gap-3 py-5 pr-2 sm:gap-4 sm:py-7 lg:py-8 ${
+              i > 0 ? "max-sm:border-t max-sm:border-sand sm:border-l sm:border-sand sm:pl-5 lg:pl-8" : ""
+            }`}
           >
             <Icon className="size-7 shrink-0 text-primary" strokeWidth={1.6} aria-hidden="true" />
             <div className="min-w-0">
@@ -138,15 +138,19 @@ export function WhoWePrayForSection() {
     <section aria-labelledby="pray-for-title" className="bg-cream px-5 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-3xl text-center">
-          <div className="flex justify-center">
-            <Eyebrow>You are not alone</Eyebrow>
-          </div>
-          <SectionTitle id="pray-for-title">
-            Are you struggling to find freedom in your thought life and emotions?
-          </SectionTitle>
-          <p className="mt-5 text-lg leading-relaxed text-[#405468]">
-            Do you have negative behaviours that you are not able to stop? Is your body in need of physical healing?
+          <p className="mb-6 flex items-center justify-center gap-4 font-heading text-[1.75rem] leading-tight font-medium text-primary md:text-[2.25rem]">
+            <span aria-hidden="true" className="h-0.5 w-10 rounded-full bg-gold" />
+            You are not alone
+            <span aria-hidden="true" className="h-0.5 w-10 rounded-full bg-gold" />
           </p>
+          <h2
+            id="pray-for-title"
+            className="flex flex-col gap-4 font-heading text-[1.75rem] leading-[1.2] font-medium tracking-[-0.01em] text-foreground md:text-[2.375rem]"
+          >
+            <span>Are you struggling to find freedom in your thought life and emotions?</span>
+            <span>Do you have negative behaviours that you are not able to stop?</span>
+            <span>Is your body in need of physical healing?</span>
+          </h2>
         </div>
 
         <div className="mt-14 grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-8">
@@ -312,9 +316,6 @@ export function OurRoleSection() {
               </li>
             ))}
           </ul>
-          <p className="mt-10 rounded-2xl border border-sand bg-white px-5 py-4 text-[0.9375rem] leading-relaxed text-[#405468]">
-            Please keep seeing your doctor and care team.
-          </p>
         </div>
       </div>
     </section>
@@ -323,22 +324,34 @@ export function OurRoleSection() {
 
 /* ---------- The biblical truths the ministry stands on ---------- */
 
+/** Each card gets its own soft colour, with a stronger stripe along the top. */
+const FOUNDATION_CARD = [
+  "border-primary bg-primary-soft",
+  "border-gold bg-gold-soft",
+  "border-primary-strong bg-[#dce9f8]",
+]
+
 export function ScriptureTrio() {
   const verses = [SCRIPTURE.stripes, SCRIPTURE.brokenhearted, SCRIPTURE.forgives]
   return (
-    <section aria-labelledby="truths-title" className="bg-white px-5 py-20 md:px-8 md:py-28">
+    <section aria-labelledby="truths-title" className="bg-white px-5 py-16 md:px-8 md:py-20">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
           <div className="flex justify-center">
             <Eyebrow>Our foundation</Eyebrow>
           </div>
-          <SectionTitle id="truths-title">Our ministry is based on these biblical truths</SectionTitle>
+          <SectionTitle id="truths-title" compact>
+            Our ministry is based on these biblical truths
+          </SectionTitle>
         </div>
-        <ul className="mt-12 grid gap-5 md:grid-cols-3">
-          {verses.map((verse) => (
-            <li key={verse.reference} className="flex flex-col rounded-[24px] border border-sand bg-cream p-7">
-              <QuoteIcon className="size-8 text-gold" aria-hidden="true" />
-              <Verse verse={verse} align="left" className="mt-3 flex flex-1 flex-col justify-between gap-2" />
+        <ul className="mx-auto mt-10 grid max-w-5xl gap-4 md:grid-cols-3">
+          {verses.map((verse, i) => (
+            <li
+              key={verse.reference}
+              className={`flex flex-col rounded-[20px] border-t-4 p-6 ${FOUNDATION_CARD[i % FOUNDATION_CARD.length]}`}
+            >
+              <QuoteIcon className="size-7 text-gold" aria-hidden="true" />
+              <Verse verse={verse} size="sm" align="left" className="mt-2 flex flex-1 flex-col justify-between gap-1" />
             </li>
           ))}
         </ul>
@@ -350,31 +363,34 @@ export function ScriptureTrio() {
 /* ---------- Testimonies ---------- */
 
 const TESTIMONIES = [
-  "After being prayed for, I could feel the love of God for the very first time.",
-  "I was powerfully healed from anxiety and depression.",
-  "Received my salvation!",
+  { name: "Tamara", text: "After being prayed for, I could feel the love of God for the very first time." },
+  { name: "Anonymous", text: "I was powerfully healed from anxiety and depression." },
+  { name: "Anthony", text: "Received my salvation!" },
 ]
 
 export function TestimoniesSection() {
   return (
-    <section aria-labelledby="testimonies-title" className="bg-cream px-5 py-20 md:px-8 md:py-28">
+    <section aria-labelledby="testimonies-title" className="bg-cream px-5 py-16 md:px-8 md:py-20">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
           <div className="flex justify-center">
             <Eyebrow>Testimonies</Eyebrow>
           </div>
-          <SectionTitle id="testimonies-title">What God has done</SectionTitle>
+          <SectionTitle id="testimonies-title" compact>
+            What God has done
+          </SectionTitle>
         </div>
-        <ul className="mt-12 grid gap-5 md:grid-cols-3">
-          {TESTIMONIES.map((text) => (
-            <li key={text}>
-              <figure className="flex h-full flex-col rounded-[24px] border border-sand bg-white p-7">
-                <QuoteIcon className="size-8 text-gold" aria-hidden="true" />
-                <blockquote className="mt-3 flex-1 font-heading text-[1.375rem] leading-snug text-[#142a40] italic">
+        <ul className="mx-auto mt-10 grid max-w-5xl gap-4 md:grid-cols-3">
+          {TESTIMONIES.map(({ name, text }) => (
+            <li key={name}>
+              <figure className="flex h-full flex-col rounded-[20px] bg-primary-deep p-6 shadow-[0_24px_48px_-28px_rgba(13,47,92,0.7)]">
+                <QuoteIcon className="size-7 text-gold" aria-hidden="true" />
+                <blockquote className="mt-2 flex-1 font-heading text-[1.1875rem] leading-snug text-white italic md:text-[1.25rem]">
                   “{text}”
                 </blockquote>
-                <figcaption className="mt-5 text-sm font-semibold tracking-[0.1em] text-gold-strong uppercase">
-                  Someone we prayed with
+                <figcaption className="mt-4 flex items-center gap-2.5 text-sm font-semibold tracking-[0.1em] text-gold uppercase">
+                  <span aria-hidden="true" className="h-0.5 w-5 rounded-full bg-gold" />
+                  {name}
                 </figcaption>
               </figure>
             </li>

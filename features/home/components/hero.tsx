@@ -77,7 +77,7 @@ export function Hero() {
               className="object-cover"
             />
           </div>
-          <figure className="relative -mt-16 ml-4 max-w-[360px] rounded-3xl bg-primary-deep p-7 shadow-[0_28px_56px_-24px_rgba(13,47,92,0.75)] ring-4 ring-white sm:ml-auto sm:-mr-4 lg:absolute lg:bottom-10 lg:-left-16 lg:m-0">
+          <figure className="relative -mt-16 ml-4 max-w-[360px] rounded-3xl bg-primary-deep p-7 shadow-[0_28px_56px_-24px_rgba(13,47,92,0.75)] ring-4 ring-white sm:ml-auto sm:-mr-4 lg:absolute lg:top-10 lg:-left-16 lg:m-0">
             <QuoteIcon className="size-8 text-gold" aria-hidden="true" />
             <blockquote className="mt-3 font-heading text-[1.625rem] leading-snug font-semibold text-white md:text-[1.75rem]">
               “{verse.text}”

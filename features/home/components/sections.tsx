@@ -135,17 +135,17 @@ const NEEDS: { icon: LucideIcon; title: string; body: string }[] = [
 
 export function WhoWePrayForSection() {
   return (
-    <section aria-labelledby="pray-for-title" className="bg-cream px-5 py-20 md:px-8 md:py-28">
+    <section aria-labelledby="pray-for-title" className="bg-primary-strong px-5 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="mb-6 flex items-center justify-center gap-4 font-heading text-[1.75rem] leading-tight font-medium text-primary md:text-[2.25rem]">
+          <p className="mb-6 flex items-center justify-center gap-4 font-heading text-[1.75rem] leading-tight font-medium text-gold md:text-[2.25rem]">
             <span aria-hidden="true" className="h-0.5 w-10 rounded-full bg-gold" />
             You are not alone
             <span aria-hidden="true" className="h-0.5 w-10 rounded-full bg-gold" />
           </p>
           <h2
             id="pray-for-title"
-            className="flex flex-col gap-4 font-heading text-[1.75rem] leading-[1.2] font-medium tracking-[-0.01em] text-foreground md:text-[2.375rem]"
+            className="flex flex-col gap-4 font-heading text-[1.75rem] leading-[1.2] font-medium tracking-[-0.01em] text-white md:text-[2.375rem]"
           >
             <span>Are you struggling to find freedom in your thought life and emotions?</span>
             <span>Do you have negative behaviours that you are not able to stop?</span>
@@ -154,14 +154,14 @@ export function WhoWePrayForSection() {
         </div>
 
         <div className="mt-14 grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-8">
-          <RoundedPhoto photo={PHOTOS.hero} sizes="(min-width: 1024px) 460px, 100vw" className="min-h-[340px]" />
+          <RoundedPhoto photo={PHOTOS.hero} sizes="(min-width: 1024px) 460px, 100vw" className="min-h-[340px] [&_img]:object-[68%_center]" />
           <div>
-            <h3 className="mb-5 font-heading text-[1.75rem] leading-tight font-medium">Who we pray for</h3>
+            <h3 className="mb-5 font-heading text-[1.75rem] leading-tight font-medium text-white">Who we pray for</h3>
             <ul className="grid gap-4 sm:grid-cols-2">
               {NEEDS.map(({ icon, title, body }) => (
                 <li
                   key={title}
-                  className="rounded-[24px] border border-sand bg-white p-6 transition-shadow hover:shadow-[0_20px_40px_-30px_rgba(13,47,92,0.45)]"
+                  className="rounded-[24px] bg-white p-6 shadow-[0_20px_40px_-28px_rgba(5,20,45,0.6)]"
                 >
                   <IconBadge icon={icon} />
                   <h4 className="mt-5 font-heading text-[1.4375rem] leading-tight font-medium">{title}</h4>
@@ -257,9 +257,9 @@ export function ScriptureBand() {
         alt=""
         fill
         sizes="100vw"
-        className="-z-20 object-cover object-[center_60%]"
+        className="-z-20 object-cover object-center"
       />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-primary-deep/75" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-primary-deep/60" />
       <div className="mx-auto max-w-3xl text-center">
         <Verse verse={SCRIPTURE.sameForever} size="lg" tone="dark" />
         <p className="mt-8 font-heading text-[1.75rem] leading-tight font-medium text-white md:text-[2.5rem]">
@@ -297,7 +297,7 @@ const ROLE: { icon: LucideIcon; title: string; body: string }[] = [
 
 export function OurRoleSection() {
   return (
-    <section aria-labelledby="role-title" className="bg-cream px-5 py-20 md:px-8 md:py-28">
+    <section aria-labelledby="role-title" className="bg-linen px-5 py-20 md:px-8 md:py-28">
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <RoundedPhoto
           photo={PHOTOS.prayingHands}
@@ -370,7 +370,7 @@ const TESTIMONIES = [
 
 export function TestimoniesSection() {
   return (
-    <section aria-labelledby="testimonies-title" className="bg-cream px-5 py-16 md:px-8 md:py-20">
+    <section aria-labelledby="testimonies-title" className="bg-wheat px-5 py-16 md:px-8 md:py-20">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
           <div className="flex justify-center">

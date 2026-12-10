@@ -8,7 +8,7 @@ import { PublicContainer } from "@/features/public/components/public-shell"
 export const metadata: Metadata = publicPageMetadata({
   title: "Book a prayer session",
   description:
-    "Choose a Thursday evening and a time for a free, 30-minute healing prayer session at Alberta Bible College, Calgary, or by Zoom. No account needed.",
+    "Choose a Thursday evening and a time for a 30-minute healing prayer session at Alberta Bible College, Calgary, or by Zoom. No account needed.",
   path: "/book",
 })
 

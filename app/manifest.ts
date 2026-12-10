@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: "/",
     name: MINISTRY.name,
     short_name: MINISTRY.shortName,
-    description: "Book a free prayer session with Healing Prayer Northwest.",
+    description: "Book a prayer session with Healing Prayer Northwest.",
     start_url: "/",
     scope: "/",
     display: "standalone",

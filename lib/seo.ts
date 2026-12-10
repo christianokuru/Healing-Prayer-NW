@@ -9,14 +9,14 @@ import { MINISTRY, SCHEDULE } from "@/lib/config/ministry"
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://healing-prayer-nw.vercel.app").replace(/\/+$/, "")
 
 export const SITE_DESCRIPTION =
-  "Free, 30-minute healing prayer sessions every Thursday evening at Alberta Bible College, Calgary. Experience God's love, feel the power of prayer, and be set free."
+  "30-minute healing prayer sessions every Thursday evening at Alberta Bible College, Calgary. Experience God's love, feel the power of prayer, and be set free."
 
 /** The picture shown when someone shares a link (WhatsApp, Facebook, texts…). */
 export const SHARE_IMAGE = {
-  url: "/images/og-image.jpg",
+  url: "/images/og-image-2.jpg",
   width: 1200,
   height: 630,
-  alt: "A small prayer team gently praying with someone, beside the words: Christ, our Healer. Free, 30-minute prayer sessions every Thursday evening in Calgary.",
+  alt: "Jesus taking a person by the hand and lifting them up, beside the words: Christ, our Healer. 30-minute prayer sessions every Thursday evening in Calgary.",
 }
 
 /** Public pages that search engines should find, in sitemap order. */
@@ -100,7 +100,7 @@ export function ministryJsonLd() {
     makesOffer: {
       "@type": "Offer",
       name: "Healing prayer session",
-      description: "A free, 30-minute prayer session in person or by Zoom.",
+      description: "A 30-minute prayer session in person or by Zoom.",
       price: 0,
       priceCurrency: "CAD",
       url: `${SITE_URL}/book`,

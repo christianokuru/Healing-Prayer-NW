@@ -4,7 +4,7 @@ import { HomePage } from "@/features/home/components/home-page"
 import { jsonLdString, ministryJsonLd, publicPageMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = publicPageMetadata({
-  title: "Healing Prayer Northwest · Free healing prayer in Calgary",
+  title: "Healing Prayer Northwest · Healing prayer in Calgary",
   absoluteTitle: true,
   path: "/",
 })

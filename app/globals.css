@@ -52,6 +52,8 @@
   --color-gold: var(--gold);
   --color-gold-strong: var(--gold-strong);
   --color-gold-soft: var(--gold-soft);
+  --color-linen: var(--linen);
+  --color-wheat: var(--wheat);
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -111,6 +113,9 @@
   --gold: #e0a43a;
   --gold-strong: #8f6110;
   --gold-soft: #fcf3e2;
+  /* Warm backgrounds that contrast with the blues. */
+  --linen: #f1ebdf;
+  --wheat: #f3e4c6;
 
   --border: #dbe5f0;
   --input: #c3d3e6;

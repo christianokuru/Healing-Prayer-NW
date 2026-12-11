@@ -41,7 +41,7 @@ export const SCHEDULE = {
   maxAdvanceMonths: 1,
   /** Visitors can cancel from their link until this many hours before. */
   changeNoticeHours: 48,
-  hoursLabel: "7:00 – 9:00 pm",
+  hoursLabel: "7 PM – 9 PM",
   /** How often the booking page re-checks which times are still free (the API suggests 10s). */
   slotPollSeconds: 10,
 } as const

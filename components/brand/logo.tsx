@@ -52,7 +52,8 @@ export function Logo({ href = "/", tone = "dark", subtitle = MINISTRY.tagline, s
       <span className="flex flex-col leading-tight">
         <span
           className={cn(
-            "font-heading text-[1.1875rem] font-medium tracking-tight",
+            "font-heading font-medium tracking-tight",
+            short ? "text-[1.1875rem]" : "text-[1.3125rem] sm:text-[1.5rem]",
             tone === "light" ? "text-white" : "text-foreground"
           )}
         >

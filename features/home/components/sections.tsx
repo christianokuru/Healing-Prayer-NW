@@ -182,7 +182,7 @@ const STEPS = [
   {
     icon: CalendarHeartIcon,
     title: "Book a Thursday",
-    body: "Choose an open evening up to a month ahead. We’ll email you to confirm, with a reminder the day before.",
+    body: "Choose an open appointment up to a month ahead. We’ll email you to confirm, with a reminder the day before.",
   },
   {
     icon: UsersIcon,

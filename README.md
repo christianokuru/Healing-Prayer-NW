@@ -5,9 +5,7 @@ Visitors book **without an account** (many are elderly): name, email, phone, pra
 Everything after that happens by email, and each email carries a private "manage my booking" link.
 Only the prayer minister signs in.
 
-- **Frontend:** this folder (Next.js 16 + shadcn/ui). It runs in one of two modes:
-  - **mock** (default): demo data kept in the browser, no backend needed.
-  - **live**: the real FastAPI backend, reached through this site's `/api` bridge.
+- **Frontend:** this folder (Next.js 16 + shadcn/ui). It talks to the FastAPI backend through this site's `/api` bridge.
 - **Backend:** [`backend/`](backend/README.md) (FastAPI + PostgreSQL).
 
 ## Run it
@@ -24,7 +22,8 @@ npm run typecheck
 ### Everything in Docker (one command)
 
 `compose.yaml` at the root runs each part in its own container: database, API, email worker
-and website. One-time: `cp backend/.env.example backend/.env` (it holds the backend's settings).
+and website. One-time: `cp backend/.env.example backend/.env` (the backend's settings: fill in `SECRET_KEY` and
+`ENCRYPTION_KEY`) and `cp .env.example .env` (the contact email shown to visitors, baked in at build time).
 
 ```bash
 docker compose --profile app up -d --build   # build and start everything: http://localhost:3000
@@ -33,27 +32,21 @@ docker compose logs -f worker                # the emails the worker "sends" (pr
 docker compose --profile app down            # stop everything (data is kept)
 ```
 
-The first run creates the tables and the demo login `janis@example.com` / `admin-demo-1`.
+With `ENVIRONMENT=development`, the first run creates the tables and the demo login `janis@example.com` / `admin-demo-1`.
+In production it only creates the tables: make the real login once with
+`docker compose run --rm migrate python -m app.seed --admin`.
 `docker compose up -d` (without `--profile app`) starts only the database, for the setup below.
 While the full stack is up, don't also run `npm run dev` or `uv run fastapi dev`: they use the same ports.
 
-### Live mode (with the backend)
+### With `npm run dev`
 
 1. Start the backend, its database and the email worker (see [`backend/README.md`](backend/README.md)).
-2. `cp .env.example .env.local` and set `NEXT_PUBLIC_API_MODE=live` (and `API_URL` if FastAPI isn't on `127.0.0.1:8000`).
+2. `cp .env.example .env.local` and set `NEXT_PUBLIC_CONTACT_EMAIL` (and `API_URL` if FastAPI isn't on `127.0.0.1:8000`).
 3. Set the backend's `FRONTEND_URL` to this site's exact origin (for example `http://localhost:3000`).
    The API refuses writes from any other origin.
 4. `npm run dev`. Create the minister's login with the backend's seed script.
 
-`NEXT_PUBLIC_API_MODE` is read at build time, so rebuild after changing it.
-
-### Demo (mock mode only)
-
-- **Visitors:** just book at `/book`. No email is really sent, so the success page links straight to the
-  manage page the email would open.
-- **Prayer minister:** `/login` with `janis@example.com` / `admin-demo-1` (one-tap button on the page).
-
-Demo data lives in the browser's `localStorage`; **Account menu → Reset demo data** starts fresh.
+`NEXT_PUBLIC_*` values are read at build time, so rebuild after changing them.
 
 ## What's built
 
@@ -93,29 +86,29 @@ lib/
   config/            Ministry constants (schedule, address, limits)
   domain/            Types, booking rules, Calgary time — pure and unit-tested
   api/contracts.ts   The API interfaces the UI depends on
-  api/mock/          Browser mock implementation (demo mode)
-  api/live/          Calls FastAPI through /api (live mode)
+  api/live/          Calls FastAPI through /api
 app/api/[...path]/   Same-origin bridge to FastAPI
   query/keys.ts      TanStack Query keys
 proxy.ts             Keeps /admin behind the minister's login (role cookie)
 public/sw.js         Removes the old service worker (keep for a few months)
 ```
 
-- **Dependency inversion:** components call hooks → hooks call `useApi()` → an `Api` implementation. Swapping mock for live touches no UI.
+- **Dependency inversion:** components call hooks → hooks call `useApi()` → an `Api` implementation. Tests can pass their own `Api` to `ApiProvider`.
 - **Data:** TanStack Query with optimistic updates for admin decisions and consistent invalidation.
 - **Rendering:** every route prerenders a static shell (Cache Components), and data streams in on the client, so navigation is instant.
 - **Errors:** every adapter throws `ApiError { code, message }`, which matches the agreed single error format.
 
-## How the frontend reaches the API (live mode)
+## How the frontend reaches the API
 
 - The browser only talks to this site. `app/api/[...path]/route.ts` forwards `/api/*` to FastAPI (`API_URL`),
   so the httpOnly session cookie stays first-party and no CORS is needed.
 - The bridge only forwards the API's own areas (`auth`, `availability`, `bookings`, `manage`, `admin`), only the
   session cookie and a few headers, caps bodies at 64 KB, and passes the visitor's IP on in `X-Forwarded-For`.
-- **Production:** the proxy in front of Next.js (Vercel, or Caddy/nginx on the VPS) must *replace*
-  `X-Forwarded-For` with the visitor's IP rather than trust what the browser sent (Caddy and Vercel do this by
-  default). Run FastAPI with `--forwarded-allow-ips` set to the Next.js server's address, so the rate limits
-  see each visitor separately.
+- **Production (VPS, Docker):** Caddy in front of the `web` container adds HTTPS and must *replace*
+  `X-Forwarded-For` with the visitor's IP rather than trust what the browser sent (Caddy does this by default).
+  `web` is published on `127.0.0.1:3000` only (Caddy reaches it there); `api` is never published. The API trusts
+  `X-Forwarded-For` only from the `web` container's fixed address (`FORWARDED_ALLOW_IPS` in `compose.yaml`), so
+  the rate limits see each visitor separately and nobody else can fake an IP.
 - The booking page re-checks free times every 10 seconds (`SCHEDULE.slotPollSeconds`) using the API's ETag,
   so unchanged answers cost almost nothing. If someone else takes the chosen time, the visitor is told kindly
   and keeps what they typed.
@@ -125,4 +118,5 @@ public/sw.js         Removes the old service worker (keep for a few months)
 ## Waiting on the client
 
 - Janis reviews the privacy notice wording, then set `PRIVACY.reviewed: true` (`lib/config/ministry.ts`).
-- The ministry's real contact email: `MINISTRY.contactEmail` here and `EMAIL_REPLY_TO` in the backend.
+- The ministry's real contact email: `NEXT_PUBLIC_CONTACT_EMAIL` in `.env` here and `EMAIL_REPLY_TO` in `backend/.env`.
+- The ministry's email domain, verified in Resend, for `EMAIL_FROM`.

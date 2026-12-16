@@ -8,7 +8,7 @@ from datetime import datetime
 
 from sqlalchemy import func
 from sqlalchemy.exc import IntegrityError
-from sqlmodel import Session, col, select
+from sqlmodel import Session, col, delete, or_, select
 
 from app import clock, emails
 from app.errors import AppError, ErrorCode
@@ -19,7 +19,10 @@ from app.models import (
     BlockedDate,
     Booking,
     BookingStatus,
+    EmailKind,
     Mode,
+    Note,
+    OutboxEmail,
     Person,
 )
 from app.schedule import (
@@ -313,6 +316,23 @@ def revert(session: Session, booking_id: uuid.UUID) -> Booking:
         or booking.slot_start <= clock.utcnow()
     ):
         raise AppError(ErrorCode.invalid_state, "This decision can't be undone.")
+    # Only while the decision email is still waiting. Lock it, so the worker
+    # can't send it meanwhile; if the worker holds it, it is being sent now.
+    unsent = session.exec(
+        select(OutboxEmail.id)
+        .where(
+            OutboxEmail.booking_id == booking.id,
+            OutboxEmail.kind == EmailKind.decision,
+            col(OutboxEmail.sent_at).is_(None),
+        )
+        .with_for_update(skip_locked=True)
+    ).first()
+    if unsent is None:
+        raise AppError(
+            ErrorCode.invalid_state,
+            "The email has already gone, so this can't be undone. "
+            "You can contact them directly.",
+        )
     if booking.status is BookingStatus.declined:
         # The slot was released when declined, so it must still be free.
         holder = _holder(session, booking.slot_start)
@@ -328,6 +348,25 @@ def revert(session: Session, booking_id: uuid.UUID) -> Booking:
     _set_status(session, booking, BookingStatus.pending)
     booking.zoom_link = None
     booking.decline_message = None
+    return _commit(session, booking)
+
+
+def cancel_session(
+    session: Session, booking_id: uuid.UUID, message: str | None
+) -> Booking:
+    """Cancel one approved session (not the whole Thursday) and tell the visitor."""
+    _lock(session)
+    booking = _get(session, booking_id)
+    if (
+        booking.status is not BookingStatus.confirmed
+        or booking.slot_start <= clock.utcnow()
+    ):
+        raise AppError(
+            ErrorCode.invalid_state,
+            "Only approved sessions that haven't started can be cancelled.",
+        )
+    _set_status(session, booking, BookingStatus.cancelled_by_minister)
+    emails.session_cancelled(session, booking, _person(session, booking), message)
     return _commit(session, booking)
 
 
@@ -413,4 +452,32 @@ def unblock_date(session: Session, day: dt.date) -> None:
     if blocked is None:
         raise AppError(ErrorCode.not_found)
     session.delete(blocked)
+    session.commit()
+
+
+# --- People
+
+
+def delete_person(session: Session, person_id: uuid.UUID) -> None:
+    """Erase someone completely, at their request: their details, every booking,
+    the minister's notes about them, and every email to or about them.
+    """
+    _lock(session)
+    person = session.get(Person, person_id)
+    if person is None:
+        raise AppError(ErrorCode.not_found, "We couldn't find that person.")
+    their_bookings = select(Booking.id).where(Booking.person_id == person_id)
+    session.connection().execute(
+        delete(OutboxEmail).where(
+            or_(
+                col(OutboxEmail.booking_id).in_(their_bookings),
+                col(OutboxEmail.recipient) == person.email,
+            )
+        )
+    )
+    session.connection().execute(delete(Note).where(col(Note.person_id) == person_id))
+    session.connection().execute(
+        delete(Booking).where(col(Booking.person_id) == person_id)
+    )
+    session.delete(person)
     session.commit()

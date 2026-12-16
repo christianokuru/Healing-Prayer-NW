@@ -11,10 +11,11 @@ import { adminStatus } from "@/lib/domain/booking-rules"
 import { fmt } from "@/lib/domain/time"
 
 import { usePerson } from "../hooks"
+import { DeletePersonButton } from "./delete-person-button"
 import { PersonNotes } from "./notes/person-notes"
 
 /** One visitor's details and their prayer points over time. */
-export function PersonPanel({ personId }: { personId: string | null }) {
+export function PersonPanel({ personId, onDeleted }: { personId: string | null; onDeleted: () => void }) {
   const now = useNow()
   const person = usePerson(personId)
 
@@ -96,6 +97,10 @@ export function PersonPanel({ personId }: { personId: string | null }) {
           ))}
         </ol>
       )}
+
+      <div className="mt-6 border-t border-border pt-4">
+        <DeletePersonButton person={p} onDeleted={onDeleted} />
+      </div>
     </div>
   )
 }

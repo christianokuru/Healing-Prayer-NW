@@ -12,7 +12,6 @@ import { postLoginPath } from "@/lib/auth/safe-redirect"
 
 import { useLogin } from "../hooks"
 import { loginSchema, type LoginValues } from "../schemas"
-import { DemoAccounts } from "./demo-accounts"
 
 export function LoginForm() {
   const router = useRouter()
@@ -61,12 +60,6 @@ export function LoginForm() {
           Book here, no account needed
         </Link>
       </p>
-      <DemoAccounts
-        onPick={(email, password) => {
-          form.setValue("email", email, { shouldValidate: true })
-          form.setValue("password", password, { shouldValidate: true })
-        }}
-      />
     </>
   )
 }

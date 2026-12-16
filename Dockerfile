@@ -10,10 +10,11 @@ FROM node:24-slim AS build
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-# Chosen at build time: "live" talks to the API container, "mock" is the browser demo.
-ARG NEXT_PUBLIC_API_MODE=live
-ENV NEXT_PUBLIC_API_MODE=$NEXT_PUBLIC_API_MODE \
+# Baked into the pages at build time. The ministry's email, shown to visitors.
+ARG NEXT_PUBLIC_CONTACT_EMAIL
+ENV NEXT_PUBLIC_CONTACT_EMAIL=$NEXT_PUBLIC_CONTACT_EMAIL \
     NEXT_TELEMETRY_DISABLED=1
+RUN test -n "$NEXT_PUBLIC_CONTACT_EMAIL" || (echo "Set NEXT_PUBLIC_CONTACT_EMAIL in .env" && exit 1)
 RUN npm run build
 
 FROM node:24-slim AS run

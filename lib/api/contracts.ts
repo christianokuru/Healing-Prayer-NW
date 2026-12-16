@@ -13,8 +13,8 @@ import type {
 
 /**
  * The frontend depends only on these interfaces (Dependency Inversion).
- * `mock/` implements them in the browser (demo mode); `live/` calls FastAPI
- * through this site's /api bridge, which forwards the session cookie.
+ * `live/` implements them by calling FastAPI through this site's /api bridge,
+ * which forwards the session cookie. Tests can pass their own to ApiProvider.
  */
 
 /* ---------- Prayer minister sign-in ---------- */
@@ -86,11 +86,20 @@ export interface NoteInput {
   personId?: string | null
 }
 
+/** Cancels one approved session; the visitor is emailed, with this optional word. */
+export interface CancelSessionInput {
+  bookingId: string
+  message?: string
+}
+
 export interface AdminApi {
   listBookings(range?: { from?: string; to?: string }): Promise<AdminBooking[]>
   approve(input: ApproveInput): Promise<AdminBooking>
   decline(input: DeclineInput): Promise<AdminBooking>
+  /** Only while the decision email hasn't gone out yet (about 10 seconds). */
   revertDecision(bookingId: string): Promise<AdminBooking>
+  /** Cancels one approved session that hasn't started; the rest of the Thursday runs. */
+  cancelSession(input: CancelSessionInput): Promise<AdminBooking>
   /**
    * Records whether the visitor came, once the session has started.
    * Works on confirmed, attended or no-show bookings; `null` clears it back to confirmed.
@@ -104,6 +113,8 @@ export interface AdminApi {
   unblockDate(date: string): Promise<void>
   listPeople(): Promise<PersonSummary[]>
   getPerson(personId: string): Promise<PersonDetail>
+  /** Erases the person, their bookings, notes about them and their emails. Can't be undone. */
+  deletePerson(personId: string): Promise<void>
   getAnalytics(months?: number): Promise<AnalyticsSummary>
   listNotes(options?: { personId?: string }): Promise<Note[]>
   createNote(input: NoteInput): Promise<Note>

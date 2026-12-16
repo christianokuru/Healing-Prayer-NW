@@ -1,7 +1,6 @@
 import type { NextConfig } from "next"
 
 const isDev = process.env.NODE_ENV !== "production"
-const isLiveApi = process.env.NEXT_PUBLIC_API_MODE === "live"
 
 /**
  * Everything is served from this site: fonts are self-hosted by next/font, photos go
@@ -38,8 +37,6 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   poweredByHeader: false,
   turbopack: {
-    // Live builds use the FastAPI adapter, so no demo data or demo logins are bundled.
-    resolveAlias: isLiveApi ? { "@/lib/api/adapter": "./lib/api/adapter/live.ts" } : {},
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],

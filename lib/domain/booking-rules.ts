@@ -76,6 +76,10 @@ export const canApprove = (b: Booking, now: Date) =>
 
 export const canDecline = canApprove
 
+/** The minister can cancel one approved session that hasn't started. */
+export const canCancelSession = (b: Timed, now: Date) =>
+  b.status === "confirmed" && hoursUntil(b.slotStart, now) > 0
+
 const ATTENDANCE_STATUSES: BookingStatus[] = ["confirmed", "attended", "no_show"]
 
 /** Attendance can be recorded (or corrected) from the moment a session starts. */

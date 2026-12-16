@@ -1,6 +1,7 @@
 from functools import lru_cache
 from typing import Literal, Self
 
+from cryptography.fernet import Fernet
 from pydantic import SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -13,6 +14,9 @@ class Settings(BaseSettings):
     environment: Literal["development", "production"] = "production"
     database_url: SecretStr
     secret_key: SecretStr
+    # Fernet key(s) for prayer points and notes; "new,old" while rotating.
+    # Generate with: python -c "from app.crypto import generate_key; print(generate_key())"
+    encryption_key: SecretStr
     frontend_url: str
     allowed_hosts: list[str] = ["localhost", "127.0.0.1"]
     cookie_name: str = "hpn_session"
@@ -35,6 +39,11 @@ class Settings(BaseSettings):
     def check(self) -> Self:
         if len(self.secret_key.get_secret_value()) < 32:
             raise ValueError("SECRET_KEY must be at least 32 characters")
+        try:
+            for key in self.encryption_key.get_secret_value().split(","):
+                Fernet(key.strip())
+        except ValueError:
+            raise ValueError("ENCRYPTION_KEY must be a Fernet key") from None
         if self.environment == "production":
             if self.secret_key.get_secret_value().startswith("change-me"):
                 raise ValueError("SECRET_KEY still has its example value")

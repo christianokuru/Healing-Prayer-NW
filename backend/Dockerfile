@@ -30,6 +30,7 @@ EXPOSE 8000
 HEALTHCHECK --interval=10s --timeout=3s --start-period=20s --retries=5 \
     CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)"]
 
-# The API is only reachable from the website container (never published to the
-# internet), so it can trust X-Forwarded-For from inside the Docker network.
-CMD ["fastapi", "run", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips", "*"]
+# X-Forwarded-For (the visitor's IP, for rate limits) is trusted only from the
+# addresses in FORWARDED_ALLOW_IPS: compose.yaml sets it to the website container.
+# Without it, only 127.0.0.1 is trusted. Never publish this port to the internet.
+CMD ["fastapi", "run", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]

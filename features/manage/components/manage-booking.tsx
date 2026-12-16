@@ -26,7 +26,7 @@ const STATUS_TEXT: Partial<Record<DisplayStatus, string>> = {
   confirmed: "Your session is confirmed. We look forward to praying with you.",
   declined: "We're sorry, we couldn't offer you this time.",
   cancelled: "This booking has been cancelled.",
-  cancelled_by_minister: "Sessions aren't running that Thursday, so this booking was cancelled. We're sorry.",
+  cancelled_by_minister: "The prayer minister had to cancel this session. We're sorry. You're welcome to choose another time.",
   completed: "This session has taken place. Thank you for coming.",
   no_show: "We missed you at this session. You're always welcome to book again.",
   expired: "This request wasn't confirmed before the session time.",

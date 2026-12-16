@@ -38,7 +38,9 @@ export function daySlots(key: string, bookings: AdminBooking[], now: Date, block
   const past = (iso: string) => new Date(iso).getTime() <= now.getTime()
   return slotsForDay(key).map((start) => {
     const here = bookings.filter((b) => b.slotStart === start)
-    const holder = here.find(occupiesSlot) ?? here.find((b) => b.status === "cancelled_by_minister")
+    // A cancelled Thursday still shows who was booked; a single cancelled session frees its time.
+    const holder =
+      here.find(occupiesSlot) ?? (blocked ? here.find((b) => b.status === "cancelled_by_minister") : undefined)
     if (holder) return { start, booking: holder, state: adminStatus(holder, now) }
     if (blocked) return { start, state: "closed" }
     const bookable = new Date(start).getTime() - now.getTime() >= SCHEDULE.minNoticeHours * HOUR_MS

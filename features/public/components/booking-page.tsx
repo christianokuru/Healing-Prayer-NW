@@ -3,7 +3,7 @@ import { BookingWizard } from "@/features/booking/components/booking-wizard"
 
 import { HowItWorksCard, LocationCard } from "./info-cards"
 
-/** The public home for now: book a session, with the essentials alongside. */
+/** The booking page: choose a session, with the essentials alongside. */
 export function BookingPage() {
   return (
     <div className="animate-rise">

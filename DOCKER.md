@@ -26,7 +26,8 @@ docker compose --profile app up -d
 
 - `up` starts the containers, `-d` runs them in the background so you get your terminal back.
 - Wait about 30 seconds, then open <http://localhost:3000>.
-- Admin login: <http://localhost:3000/login> with `janis@example.com` / `admin-demo-1`.
+- Admin login: <http://localhost:3000/login> with `janis@example.com` / `admin-demo-1`
+  (the demo login exists only with `ENVIRONMENT=development` in `backend/.env`).
 
 Containers that were running when you shut the computer down start again on their own
 (Docker starts at boot), so after a reboot the site is usually already up.

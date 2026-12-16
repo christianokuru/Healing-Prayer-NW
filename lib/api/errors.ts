@@ -1,6 +1,6 @@
 import type { ApiErrorCode, ApiErrorShape } from "@/lib/domain/types"
 
-/** The one error type every API adapter throws (mock or live). */
+/** The one error type the API client throws. */
 export class ApiError extends Error implements ApiErrorShape {
   readonly code: ApiErrorCode
 

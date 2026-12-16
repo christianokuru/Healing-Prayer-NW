@@ -1,9 +1,7 @@
 "use client"
 
-import { useQueryClient } from "@tanstack/react-query"
 import { cn } from "cn"
-import { ChevronDownIcon, LogOutIcon, RotateCcwIcon } from "lucide-react"
-import { useRouter } from "next/navigation"
+import { ChevronDownIcon, LogOutIcon } from "lucide-react"
 
 import { InitialsAvatar } from "@/components/common/initials-avatar"
 import {
@@ -17,8 +15,6 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useLogout, useSession } from "@/features/auth/hooks"
-import { demoTools } from "@/lib/api/adapter"
-import { writeRoleCookie } from "@/lib/auth/session-cookie"
 
 interface UserMenuProps {
   tone?: "light" | "dark"
@@ -28,17 +24,8 @@ interface UserMenuProps {
 export function UserMenu({ tone = "dark", showName = true }: UserMenuProps) {
   const { data: user } = useSession()
   const logout = useLogout()
-  const router = useRouter()
-  const queryClient = useQueryClient()
 
   if (!user) return <Skeleton className="size-10 rounded-full" />
-
-  const resetDemo = () => {
-    demoTools?.reset()
-    writeRoleCookie(null)
-    router.replace("/login")
-    setTimeout(() => queryClient.clear(), 50)
-  }
 
   return (
     // Non-modal: a small menu shouldn't lock page scroll (which shifts the sticky header on phones).
@@ -69,11 +56,6 @@ export function UserMenu({ tone = "dark", showName = true }: UserMenuProps) {
           </DropdownMenuLabel>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        {demoTools && (
-          <DropdownMenuItem className="h-10 gap-2.5 px-2.5 text-[0.9375rem]" onClick={resetDemo}>
-            <RotateCcwIcon className="size-4" aria-hidden="true" /> Reset demo data
-          </DropdownMenuItem>
-        )}
         <DropdownMenuItem
           className="h-10 gap-2.5 px-2.5 text-[0.9375rem]"
           disabled={logout.isPending}

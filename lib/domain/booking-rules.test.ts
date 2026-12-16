@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest"
 
 import { postLoginPath } from "@/lib/auth/safe-redirect"
+import { daySlots } from "@/features/admin/selectors"
 import { STEPS, wizardReducer } from "@/features/booking/state"
 
 import {
   adminStatus,
   buildAvailability,
+  canCancelSession,
   canChangeThemselves,
   canMarkAttendance,
   canSendLateNotice,
@@ -134,6 +136,27 @@ describe("changes and statuses", () => {
     expect(displayStatus(booking({}), later)).toBe("completed")
     expect(displayStatus(booking({ status: "pending" }), later)).toBe("expired")
     expect(displayStatus(booking({ status: "no_show" }), later)).toBe("no_show")
+  })
+})
+
+describe("cancelling one session", () => {
+  const start = slotStartIso("2026-11-19", "19:30")
+  const admin = (over: Partial<Booking>) =>
+    ({ ...booking(over), visitor: { id: "p1", fullName: "Grace", email: "g@x.io", phone: "1" }, visitCount: 0 }) as const
+
+  it("is only for approved sessions that haven't started", () => {
+    expect(canCancelSession(booking({}), NOW)).toBe(true)
+    expect(canCancelSession(booking({ status: "pending" }), NOW)).toBe(false)
+    expect(canCancelSession(booking({}), new Date(start))).toBe(false)
+  })
+
+  it("frees the time on the calendar, unless the whole Thursday is cancelled", () => {
+    const rows = [admin({ status: "cancelled_by_minister" })]
+    const open = daySlots("2026-11-19", rows, NOW, false).find((r) => r.start === start)!
+    expect(open.booking).toBeUndefined()
+    expect(open.state).toBe("open")
+    const blocked = daySlots("2026-11-19", rows, NOW, true).find((r) => r.start === start)!
+    expect(blocked.booking?.status).toBe("cancelled_by_minister")
   })
 })
 

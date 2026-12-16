@@ -4,12 +4,13 @@ import { cn } from "cn"
 import { VideoIcon } from "lucide-react"
 
 import { ADMIN_STATUS_LABEL, StatusBadge, ToneBadge } from "@/components/common/status-badge"
-import { canMarkAttendance } from "@/lib/domain/booking-rules"
+import { canCancelSession, canMarkAttendance } from "@/lib/domain/booking-rules"
 import { fmt } from "@/lib/domain/time"
 import type { DisplayStatus } from "@/lib/domain/types"
 
 import type { DaySlotRow } from "../selectors"
 import { AttendanceControl } from "./attendance-control"
+import { CancelSessionButton } from "./cancel-session-button"
 import { DecisionButtons } from "./decision-buttons"
 import { ContactLinks } from "./request-card"
 
@@ -43,6 +44,7 @@ export function DaySchedule({ rows, now, detailed }: { rows: DaySlotRow[]; now: 
               )}
               {state === "pending" && <DecisionButtons booking={booking} size="sm" className="mt-3" />}
               {canMarkAttendance(booking, now) && <AttendanceControl booking={booking} className="mt-3" />}
+              {canCancelSession(booking, now) && <CancelSessionButton booking={booking} className="mt-3" />}
             </div>
           )}
         </li>

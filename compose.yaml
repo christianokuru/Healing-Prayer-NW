@@ -14,7 +14,7 @@ x-backend: &backend
   pull_policy: never
   profiles: [app]
   restart: unless-stopped
-  # Secrets and settings (SECRET_KEY, SMTP, EMAIL_REPLY_TO …) come from backend/.env.
+  # Secrets and settings (SECRET_KEY, ENCRYPTION_KEY, SMTP, EMAIL_REPLY_TO …) come from backend/.env.
   env_file:
     - path: backend/.env
       required: true
@@ -23,6 +23,8 @@ x-backend: &backend
     DATABASE_URL: postgresql+psycopg://hpn:hpn@db:5432/hpn
     ALLOWED_HOSTS: '["api","localhost","127.0.0.1"]'
     FRONTEND_URL: http://localhost:3000
+    # The API trusts X-Forwarded-For only from the website container (fixed address below).
+    FORWARDED_ALLOW_IPS: 172.30.0.10
   depends_on:
     db:
       condition: service_healthy
@@ -45,17 +47,19 @@ services:
       interval: 2s
       retries: 20
 
-  # Runs once: brings the tables up to date and adds the demo login (development only).
+  # Runs once: brings the tables up to date, and adds the demo login when ENVIRONMENT=development.
   migrate:
     <<: *backend
     restart: "no"
-    command: ["sh", "-c", "alembic upgrade head && python -m app.seed"]
+    # In production it only migrates: the real login is made once with `python -m app.seed --admin`.
+    command: ["sh", "-c", "alembic upgrade head && if [ \"$$ENVIRONMENT\" = development ]; then python -m app.seed; fi"]
     healthcheck:
       disable: true
 
   api:
     <<: *backend
     build: ./backend
+    # No `ports`: the API is reachable only inside this network, never from outside.
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -74,16 +78,28 @@ services:
     build:
       context: .
       args:
-        NEXT_PUBLIC_API_MODE: live
+        # From .env next to this file (see .env.example).
+        NEXT_PUBLIC_CONTACT_EMAIL: ${NEXT_PUBLIC_CONTACT_EMAIL:-}
     profiles: [app]
     restart: unless-stopped
     environment:
       API_URL: http://api:8000
+    # Only this computer reaches it; on the VPS, Caddy in front adds HTTPS and the visitor's IP.
     ports:
       - "127.0.0.1:3000:3000"
+    networks:
+      default:
+        ipv4_address: 172.30.0.10
     depends_on:
       api:
         condition: service_healthy
+
+networks:
+  default:
+    ipam:
+      config:
+        # Fixed, so the API can trust the website container's address alone.
+        - subnet: 172.30.0.0/24
 
 volumes:
   db-data:

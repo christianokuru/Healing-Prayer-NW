@@ -18,6 +18,7 @@ from app.schemas import (
     BlockDateRequest,
     BlockDateResponse,
     BlockedDatePublic,
+    CancelSessionRequest,
     DeclineRequest,
     FollowUpRequest,
     NoteInput,
@@ -74,6 +75,15 @@ def revert_decision(booking_id: uuid.UUID, session: SessionDep) -> AdminBooking:
     return reports.get_booking(session, booking_id)
 
 
+@router.post("/bookings/{booking_id}/cancel", responses=DECISION_ERRORS)
+def cancel_session(
+    booking_id: uuid.UUID, session: SessionDep, data: CancelSessionRequest | None = None
+) -> AdminBooking:
+    """Cancel one approved session; the visitor is emailed. The day stays open."""
+    bookings.cancel_session(session, booking_id, data.message if data else None)
+    return reports.get_booking(session, booking_id)
+
+
 @router.put("/bookings/{booking_id}/attendance", responses=DECISION_ERRORS)
 def set_attendance(
     booking_id: uuid.UUID, data: AttendanceRequest, session: SessionDep
@@ -127,6 +137,16 @@ def list_people(session: SessionDep) -> list[PersonSummary]:
 @router.get("/people/{person_id}", responses=error_responses(E.not_found))
 def get_person(person_id: uuid.UUID, session: SessionDep) -> PersonDetail:
     return reports.get_person(session, person_id)
+
+
+@router.delete(
+    "/people/{person_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    responses=error_responses(E.not_found),
+)
+def delete_person(person_id: uuid.UUID, session: SessionDep) -> None:
+    """Erase everything about this person, at their request. Can't be undone."""
+    bookings.delete_person(session, person_id)
 
 
 @router.get("/analytics")

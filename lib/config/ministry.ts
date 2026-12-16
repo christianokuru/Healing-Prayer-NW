@@ -14,8 +14,8 @@ export const MINISTRY = {
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Alberta+Bible+College+635+Northmount+Dr+NW+Calgary+AB",
   },
-  // TODO(client): replace with the ministry's real contact email once provided.
-  contactEmail: "prayer@example.com",
+  /** Set NEXT_PUBLIC_CONTACT_EMAIL (read at build time); the Docker build requires it. */
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "prayer@example.com",
 } as const
 
 /**

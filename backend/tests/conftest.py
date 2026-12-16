@@ -14,6 +14,7 @@ os.environ.update(
     DATABASE_URL=TEST_URL,
     ENVIRONMENT="development",
     SECRET_KEY="test-secret-test-secret-test-secret!",
+    ENCRYPTION_KEY="_UXFQlmjfdVtMfzIsNjvCSR4fyxv5vIUp4XQjGxPqvs=",
     FRONTEND_URL="http://frontend.test",
     COOKIE_SECURE="false",
     ALLOWED_HOSTS='["testserver"]',

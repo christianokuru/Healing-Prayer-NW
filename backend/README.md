@@ -45,6 +45,10 @@ Without `SMTP_HOST` the worker prints emails, including visitors' manage links. 
 emails (with the calendar attachment), point it at a local mail catcher such as Mailpit:
 `SMTP_HOST=127.0.0.1`, `SMTP_PORT=1025`, `SMTP_SECURITY=none` (development only).
 
+To send through Resend: `SMTP_HOST=smtp.resend.com`, `SMTP_PORT=2587`, `SMTP_SECURITY=starttls`
+(or `2465` with `ssl`), `SMTP_USERNAME=resend`, `SMTP_PASSWORD=` your Resend API key, and
+`EMAIL_FROM` on a domain verified in Resend, e.g. `Healing Prayer Northwest <no-reply@mail.example.com>`.
+
 Tests never read your `.env`.
 
 Checks: `uv run pytest`, `uv run ruff check .`, `uv run ty check`. Tests use (and wipe)
@@ -97,6 +101,14 @@ Beyond the spec's error codes:
   to someone marked `no_show` and records `followUpSentAt`.
 - `/admin/bookings`: `from` is inclusive, `to` exclusive.
 - Slots outside the booking window are shown as `taken`.
+- Undo (`/revert`) works only while the decision email is still waiting to be sent (about 10
+  seconds). The unsent email is locked while it is withdrawn, so the worker can't send it meanwhile;
+  once it has gone, Undo is refused (`invalid_state`) and the minister contacts the person herself.
+- `POST /admin/bookings/{id}/cancel` `{ message? }` cancels one approved session that hasn't started
+  (`cancelled_by_minister`) and emails the visitor; the rest of the Thursday is unaffected and the
+  time opens again. Cancelling a whole Thursday is `POST /admin/blocked-dates`.
+- `DELETE /admin/people/{id}` erases a person at their request: their details, bookings, the
+  minister's notes about them, and every outbox email to or about them. It can't be undone.
 - Undoing a decline is refused (`invalid_state`) if the slot was taken since, the Thursday was
   cancelled, or the person has booked that Thursday again.
 - Resetting a password by email also confirms the email, and signs out every device.
@@ -112,11 +124,12 @@ app/emails.py   queues emails      app/worker.py   sends them, daily jobs
 
 - **Double booking:** booking changes run one at a time (a PostgreSQL advisory lock), and
   partial unique indexes back that up.
-- **Emails** are saved in the same transaction as the change. Approval, decline and
-  no-show emails wait 10 seconds, so Undo withdraws them; a no-show email that already went
-  out is never sent again. Delivery is at least once.
+- **Emails** are saved in the same transaction as the change. Approval and decline
+  emails wait 10 seconds, so Undo withdraws them. Delivery is at least once.
 - **Privacy:** prayer points never reach emails or logs; sessions, codes and tokens are
-  stored hashed; sent email bodies are cleared.
+  stored hashed; sent email bodies are cleared. Prayer points, online reasons and notes are
+  encrypted in the database (Fernet, `ENCRYPTION_KEY`), so a leaked database or backup doesn't
+  reveal them; the API decrypts them for the admin as usual.
 
 ## Security measures
 
@@ -133,9 +146,14 @@ app/emails.py   queues emails      app/worker.py   sends them, daily jobs
 
 - Set every variable in `.env.example`, with `ENVIRONMENT=production`,
   `COOKIE_SECURE=true`, SMTP (`SMTP_SECURITY=starttls` or `ssl`), `EMAIL_REPLY_TO` (the
-  ministry's inbox, so visitors' replies reach a person) and a random `SECRET_KEY`.
+  ministry's inbox, so visitors' replies reach a person), a random `SECRET_KEY` and an
+  `ENCRYPTION_KEY`.
+- **Keep a copy of `ENCRYPTION_KEY` somewhere safe, apart from the database backups.** Without
+  it, prayer points and notes can't be read, even from a backup. To rotate it, set
+  `ENCRYPTION_KEY=new,old`: old rows still read and new writes use the new key.
 - `uv run alembic upgrade head`, then `uv run fastapi run` and `uv run python -m app.worker`.
 - Create the admin with `uv run python -m app.seed --admin`.
 - Rate limits use the client IP. The Next.js `/api` bridge forwards `X-Forwarded-For`; set
-  `FORWARDED_ALLOW_IPS` (or `--forwarded-allow-ips`) to the Next.js server's address, or all
-  visitors share one IP allowance.
+  `FORWARDED_ALLOW_IPS` to the Next.js server's address only (`compose.yaml` sets the `web`
+  container's fixed address), or all visitors share one IP allowance. Never publish the API's
+  port to the internet.

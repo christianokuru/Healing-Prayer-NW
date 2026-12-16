@@ -1,5 +1,7 @@
 from datetime import UTC, datetime, timedelta
 
+from sqlalchemy import text
+
 from app.schedule import slots_on
 from app.worker import queue_digest, queue_reminders, run_jobs, send_next
 from tests.conftest import (
@@ -68,6 +70,18 @@ def test_undo_withdraws_the_email(grace, admin, db, time):
         pass
     sent = mails(db, GRACE)[-1]
     assert sent.sent_at and sent.body == "" and sent.ics is None
+
+
+def test_undo_only_while_the_email_is_unsent(grace, admin, db, time):
+    booking = booked(grace)
+    act(admin, booking, "decline")
+    time.forward(seconds=11)
+    while send_next(db):
+        pass
+    response = act(admin, booking, "revert")
+    check_error(response, 409, "invalid_state")
+    assert "already gone" in response.json()["message"]
+    assert status_of(grace, booking) == "declined"
 
 
 def test_decline_and_revert(grace, tom, admin, db):
@@ -298,3 +312,74 @@ def test_notes(grace, admin, time):
     assert admin.delete(f"/admin/notes/{about['id']}").status_code == 204
     check_error(admin.delete(f"/admin/notes/{about['id']}"), 404, "not_found")
     assert len(admin.get("/admin/notes").json()) == 1
+
+
+def test_cancel_one_session(grace, tom, admin, db, time):
+    booking = booked(grace)
+    url = f"/admin/bookings/{booking}/cancel"
+    # Only approved sessions; a request is declined instead.
+    check_error(admin.post(url, json={}), 409, "invalid_state")
+    approve(admin, booking)
+    check_error(admin.post(url, json={"message": "x" * 301}), 422, "validation")
+    body = admin.post(url, json={"message": "I'm unwell, so sorry."}).json()
+    assert body["status"] == "cancelled_by_minister"
+    assert status_of(grace, booking) == "cancelled_by_minister"
+    # The unsent confirmation is withdrawn; the cancellation carries her words.
+    assert "Your prayer session is confirmed" not in subjects(db, GRACE)
+    mail = mails(db, GRACE)[-1]
+    assert mail.subject == "Your prayer session was cancelled"
+    assert "I'm unwell, so sorry." in mail.body
+    # The Thursday still runs: the slot is open again.
+    assert booked(tom) and status_of(grace, booking) == "cancelled_by_minister"
+    check_error(admin.post(url, json={}), 409, "invalid_state")
+    check_error(admin.post("/admin/bookings/nope/cancel", json={}), 404, "not_found")
+    later = confirmed(grace, admin, DEC_3, 2)
+    time.to(slots_on(DEC_3)[2])
+    check_error(admin.post(f"/admin/bookings/{later}/cancel"), 409, "invalid_state")
+
+
+def test_delete_person(grace, tom, admin, db):
+    first = confirmed(grace, admin)
+    confirmed(grace, admin, DEC_10)
+    kept = booked(tom, index=1)
+    people = {p["fullName"]: p["id"] for p in admin.get("/admin/people").json()}
+    admin.post(
+        "/admin/notes", json={"body": "About Grace", "personId": people["Grace"]}
+    )
+    admin.post("/admin/notes", json={"body": "General note"})
+    admin.post(f"/admin/bookings/{first}/cancel", json={})
+
+    assert admin.delete(f"/admin/people/{people['Grace']}").status_code == 204
+    check_error(admin.delete(f"/admin/people/{people['Grace']}"), 404, "not_found")
+    check_error(admin.get(f"/admin/people/{people['Grace']}"), 404, "not_found")
+    assert [p["fullName"] for p in admin.get("/admin/people").json()] == ["Tom"]
+    assert [b["id"] for b in admin.get("/admin/bookings").json()] == [kept]
+    assert [n["body"] for n in admin.get("/admin/notes").json()] == ["General note"]
+    assert mails(db, GRACE) == []
+    # Nothing about her is left in the admin's emails either.
+    assert all("Grace" not in m.body for m in mails(db, "janis@example.com"))
+    assert mails(db, "tom@example.com")
+    # Her freed slot can be booked again.
+    assert booked(grace)
+
+
+def test_private_text_is_encrypted_at_rest(grace, admin, db):
+    booked(grace, online=True, onlineReason="FAR-AWAY")
+    admin.post("/admin/notes", json={"body": "PRIVATE-NOTE"})
+    with db.connection() as connection:
+        raw = connection.execute(
+            text(
+                "SELECT prayer_points || online_reason FROM bookings "
+                "UNION ALL SELECT body FROM notes"
+            )
+        ).scalars()
+        stored = " ".join(raw)
+    for secret in ("SECRET-POINTS", "FAR-AWAY", "PRIVATE-NOTE"):
+        assert secret not in stored
+    # Still readable where the minister needs it.
+    found = admin.get("/admin/bookings").json()[0]
+    assert (found["prayerPoints"], found["onlineReason"]) == (
+        "SECRET-POINTS",
+        "FAR-AWAY",
+    )
+    assert admin.get("/admin/notes").json()[0]["body"] == "PRIVATE-NOTE"

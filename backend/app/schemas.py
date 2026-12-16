@@ -233,6 +233,12 @@ class DeclineRequest(CamelModel):
     message: Annotated[Text, Field(max_length=300)] | None = None
 
 
+class CancelSessionRequest(CamelModel):
+    """An optional personal word, added to the cancellation email."""
+
+    message: Annotated[Text, Field(max_length=300)] | None = None
+
+
 class AttendanceRequest(CamelModel):
     """`null` clears the attendance (back to confirmed)."""
 

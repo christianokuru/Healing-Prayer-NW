@@ -207,14 +207,14 @@ export function AdminHistory() {
 
         {wide ? (
           <Surface className="sticky top-6 self-start">
-            <PersonPanel personId={personId} />
+            <PersonPanel personId={personId} onDeleted={() => setPerson(null)} />
           </Surface>
         ) : (
           <Sheet open={!!personId} onOpenChange={(o) => !o && setPerson(null)}>
             <SheetContent side="bottom" className="max-h-[88dvh] overflow-y-auto rounded-t-[24px] p-5 pb-[calc(env(safe-area-inset-bottom)+1.25rem)]" data-lenis-prevent>
               <SheetTitle className="sr-only">Visitor history</SheetTitle>
               <span className="mx-auto -mt-1 mb-2 block h-1.5 w-10 rounded-full bg-[#d5ddd9]" aria-hidden="true" />
-              <PersonPanel personId={personId} />
+              <PersonPanel personId={personId} onDeleted={() => setPerson(null)} />
             </SheetContent>
           </Sheet>
         )}

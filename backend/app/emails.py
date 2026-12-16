@@ -246,6 +246,22 @@ def thursday_cancelled(session: Session, day: date, person: Person) -> None:
     )
 
 
+def session_cancelled(
+    session: Session, booking: Booking, person: Person, message: str | None
+) -> None:
+    """The minister cancelled this one session (the Thursday still runs)."""
+    note = f"\n\n{message}" if message else ""
+    _queue(
+        session,
+        person.email,
+        "Your prayer session was cancelled",
+        f"Hello {person.full_name},\n\nWe're sorry: your session on "
+        f"{format_slot(booking.slot_start)} has been cancelled.{note}\n\n"
+        f"Please choose another time: {_link('/book')}",
+        booking=booking,
+    )
+
+
 # --- Scheduled
 
 

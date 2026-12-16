@@ -3,7 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
 import { useApi } from "@/components/providers/api-provider"
-import type { ApproveInput, DeclineInput, FollowUpInput, NoteInput } from "@/lib/api/contracts"
+import type { ApproveInput, CancelSessionInput, DeclineInput, FollowUpInput, NoteInput } from "@/lib/api/contracts"
 import type { AdminBooking, Attendance, BookingStatus } from "@/lib/domain/types"
 import { qk } from "@/lib/query/keys"
 
@@ -83,6 +83,16 @@ export function useRevertDecision() {
   return useStatusMutation((id: string) => api.admin.revertDecision(id), (id) => id, "pending")
 }
 
+/** Cancels one approved session (the Thursday still runs); the visitor is emailed. */
+export function useCancelSession() {
+  const api = useApi()
+  return useStatusMutation(
+    (i: CancelSessionInput) => api.admin.cancelSession(i),
+    (i) => i.bookingId,
+    "cancelled_by_minister"
+  )
+}
+
 export interface AttendanceInput {
   bookingId: string
   attendance: Attendance | null
@@ -117,6 +127,18 @@ export function useUnblockDate() {
   const api = useApi()
   const invalidate = useInvalidateAll()
   return useMutation({ mutationFn: (date: string) => api.admin.unblockDate(date), onSettled: invalidate })
+}
+
+/** Erases someone at their request. Everything about them leaves every list. */
+export function useDeletePerson() {
+  const api = useApi()
+  const qc = useQueryClient()
+  const invalidate = useInvalidateAll()
+  return useMutation({
+    mutationFn: (personId: string) => api.admin.deletePerson(personId),
+    onSuccess: (_void, personId) => qc.removeQueries({ queryKey: qk.admin.person(personId) }),
+    onSettled: invalidate,
+  })
 }
 
 /** A personal email to someone who missed their session. */

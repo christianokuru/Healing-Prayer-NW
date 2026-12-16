@@ -237,7 +237,8 @@ const GUIDES: Guide[] = [
         </p>
         <Tip>
           Clicked the wrong button? Tap <strong>Undo</strong> on the message at the bottom of the screen within about
-          ten seconds, and no email is sent.
+          ten seconds, and no email is sent. Once the email has gone, Undo isn&apos;t possible: please contact the
+          person yourself.
         </Tip>
       </>
     ),
@@ -332,6 +333,12 @@ const GUIDES: Guide[] = [
           Please be careful when cancelling a Thursday that already has people booked. Their emails are sent straight
           away and can&apos;t be taken back.
         </Tip>
+        <Sub>Cancelling just one session</Sub>
+        <p>
+          If you can&apos;t meet one person but the rest of the evening goes ahead, click the Thursday in the Calendar
+          and choose <strong>Cancel this session</strong> under their name. You can add a personal message. They are
+          emailed straight away with a link to choose another time, and their time opens for others to book.
+        </p>
       </>
     ),
   },
@@ -358,6 +365,12 @@ const GUIDES: Guide[] = [
             similar program, or print it.
           </li>
         </Points>
+        <Sub>If someone asks you to delete their information</Sub>
+        <p>
+          Open their name, then at the bottom choose <strong>Delete this person&apos;s data</strong> and type their
+          name to confirm. Their details, bookings, prayer points, your notes about them and their emails are erased
+          for good. This can&apos;t be undone.
+        </p>
       </>
     ),
   },
@@ -429,7 +442,7 @@ const GUIDES: Guide[] = [
           <li>When you approve: a confirmation, with the Zoom link if they are joining online.</li>
           <li>When you decline: a kind note with a link to choose another Thursday.</li>
           <li>The day before their session: a friendly reminder.</li>
-          <li>If you cancel a Thursday: a message letting them know.</li>
+          <li>If you cancel a Thursday, or just their session: a message letting them know.</li>
         </Points>
         <p>
           Every email includes a private link the visitor can use to cancel their own booking, up to two days before.

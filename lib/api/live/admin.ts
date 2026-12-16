@@ -38,6 +38,11 @@ export const liveAdminApi: AdminApi = {
     return request<AdminBooking>("POST", booking(bookingId, "revert"))
   },
 
+  cancelSession({ bookingId, message }) {
+    const text = message?.trim()
+    return request<AdminBooking>("POST", booking(bookingId, "cancel"), { body: text ? { message: text } : {} })
+  },
+
   setAttendance(bookingId, attendance) {
     return request<AdminBooking>("PUT", booking(bookingId, "attendance"), { body: { attendance } })
   },
@@ -69,6 +74,10 @@ export const liveAdminApi: AdminApi = {
 
   getPerson(personId) {
     return request<PersonDetail>("GET", `/admin/people/${seg(personId)}`)
+  },
+
+  async deletePerson(personId) {
+    await request<void>("DELETE", `/admin/people/${seg(personId)}`)
   },
 
   getAnalytics(months) {

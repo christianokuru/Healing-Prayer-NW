@@ -8,6 +8,7 @@ from sqlalchemy import DateTime, Enum, Index, text
 from sqlmodel import Field, SQLModel
 
 from app import clock
+from app.crypto import EncryptedText
 
 
 class Role(StrEnum):
@@ -134,8 +135,8 @@ class Booking(SQLModel, table=True):
         default=BookingStatus.pending, sa_type=_enum(BookingStatus, "booking_status")
     )
     mode: Mode = Field(sa_type=_enum(Mode, "mode"))
-    prayer_points: str = Field(max_length=500)
-    online_reason: str | None = Field(default=None, max_length=200)
+    prayer_points: str = Field(sa_type=EncryptedText)
+    online_reason: str | None = Field(default=None, sa_type=EncryptedText)
     zoom_link: str | None = Field(default=None, max_length=2083)
     decline_message: str | None = Field(default=None, max_length=300)
     late_cancellation: bool = False
@@ -151,7 +152,7 @@ class Note(SQLModel, table=True):
     __tablename__ = "notes"
 
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
-    body: str = Field(max_length=5000)
+    body: str = Field(sa_type=EncryptedText)
     person_id: uuid.UUID | None = Field(
         default=None, foreign_key="people.id", index=True
     )

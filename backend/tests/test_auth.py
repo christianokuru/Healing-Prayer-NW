@@ -119,7 +119,7 @@ def test_every_admin_route_needs_the_minister(anon):
     paths = anon.get("/openapi.json").json()["paths"]
     operations = [(p, m) for p, item in paths.items() for m in item if p not in PUBLIC]
     # The admin area, plus the minister's own session.
-    assert len(operations) == 18
+    assert len(operations) == 20
     assert all(p.startswith(("/admin", "/auth")) for p, _ in operations)
     for path, method in operations:
         url = re.sub(r"\{.*?\}", "2026-12-03", path)

@@ -2,7 +2,6 @@ import { CalendarPlusIcon, CheckIcon, MailIcon } from "lucide-react"
 import Link from "next/link"
 
 import { Button } from "@/components/ui/button"
-import { isMockApi } from "@/lib/api"
 import type { CreatedBooking } from "@/lib/api/contracts"
 import { downloadText, sessionIcs } from "@/lib/files"
 import { fmt } from "@/lib/domain/time"
@@ -63,11 +62,6 @@ export function BookingSuccess({ result }: { result: CreatedBooking }) {
           <CalendarPlusIcon aria-hidden="true" /> Add to my calendar
         </Button>
       </div>
-      {isMockApi && (
-        <p className="mx-auto mt-6 max-w-md text-[0.8125rem] text-muted-foreground">
-          Demo mode: no email is really sent. Use “View my booking” to see the page the email link opens.
-        </p>
-      )}
     </div>
   )
 }

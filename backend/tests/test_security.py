@@ -167,6 +167,7 @@ def test_unsafe_production_settings_are_refused():
         {"email_reply_to": "prayer@example.com"},
         {"email_from": "no-reply@example.com"},
         {"encryption_key": "not-a-fernet-key"},
+        {"frontend_url": "http://localhost:3000"},
     ):
         with pytest.raises(ValidationError):
             Settings.model_validate(safe | unsafe)

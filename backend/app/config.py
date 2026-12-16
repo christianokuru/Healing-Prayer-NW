@@ -57,6 +57,8 @@ class Settings(BaseSettings):
                 raise ValueError("SMTP_HOST is required in production")
             if not self.email_reply_to:
                 raise ValueError("EMAIL_REPLY_TO is required in production")
+            if not self.frontend_url.startswith("https://"):
+                raise ValueError("FRONTEND_URL must be the site's https:// address")
             for name in ("email_from", "email_reply_to"):
                 if "@example.com" in (getattr(self, name) or "").lower():
                     raise ValueError(f"{name.upper()} still has its example value")

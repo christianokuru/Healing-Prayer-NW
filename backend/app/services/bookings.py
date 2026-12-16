@@ -6,6 +6,7 @@ import datetime as dt
 import uuid
 from datetime import datetime
 
+from psycopg.errors import LockNotAvailable
 from sqlalchemy import func
 from sqlalchemy.exc import IntegrityError, OperationalError
 from sqlmodel import Session, and_, col, delete, or_, select
@@ -328,8 +329,10 @@ def revert(session: Session, booking_id: uuid.UUID) -> Booking:
             )
             .with_for_update(nowait=True)
         ).first()
-    except OperationalError:
+    except OperationalError as error:
         session.rollback()
+        if not isinstance(error.orig, LockNotAvailable):
+            raise
         raise AppError(
             ErrorCode.invalid_state,
             "The email is being sent right now, so this can't be undone. "

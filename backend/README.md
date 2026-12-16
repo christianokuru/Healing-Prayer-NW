@@ -151,7 +151,8 @@ app/emails.py   queues emails      app/worker.py   sends them, daily jobs
 - **Keep a copy of `ENCRYPTION_KEY` somewhere safe, apart from the database backups.** Without
   it, prayer points and notes can't be read, even from a backup. To rotate it: set
   `ENCRYPTION_KEY=new,old` and restart (old rows still read, new writes use the new key), run
-  `python -m app.rotate_key` to re-encrypt the old rows, then set `ENCRYPTION_KEY=new`.
+  `python -m app.rotate_key` to re-encrypt the old rows (with Docker:
+  `docker compose run --rm migrate python -m app.rotate_key`), then set `ENCRYPTION_KEY=new`.
 - `uv run alembic upgrade head`, then `uv run fastapi run` and `uv run python -m app.worker`.
 - Create the admin with `uv run python -m app.seed --admin`.
 - Rate limits use the client IP. The Next.js `/api` bridge forwards `X-Forwarded-For`; set

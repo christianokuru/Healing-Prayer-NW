@@ -3,7 +3,8 @@ prayer points, the reason for meeting online, and the minister's notes.
 
 The key lives only in ENCRYPTION_KEY (never in the database or its backups).
 To rotate, put the new key first: "new,old". Old rows still read; new writes
-use the new key.
+use the new key. Then `python -m app.rotate_key` re-encrypts the old rows, after
+which the old key can be removed.
 """
 
 from functools import lru_cache
@@ -31,6 +32,11 @@ def encrypt(value: str) -> str:
 
 def decrypt(token: str) -> str:
     return _fernet().decrypt(token.encode()).decode()
+
+
+def rotate(token: str) -> str:
+    """The same text, encrypted with the first (newest) key."""
+    return _fernet().rotate(token.encode()).decode()
 
 
 class EncryptedText(TypeDecorator[str]):

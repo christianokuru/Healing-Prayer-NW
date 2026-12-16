@@ -26,6 +26,7 @@ from app.models import (
     RateLimitWindow,
 )
 from app.schedule import TZ
+from app.services.bookings import lock_bookings
 
 logger = logging.getLogger("app.worker")
 
@@ -108,6 +109,8 @@ def queue_reminders(session: Session) -> None:
     local = clock.utcnow().astimezone(TZ)
     if local.hour < REMINDERS_FROM_HOUR:
         return
+    # So a person deleted meanwhile can't get a reminder queued after the fact.
+    lock_bookings(session)
     for booking, person in session.exec(
         select(Booking, Person)
         .join(Person, col(Person.id) == col(Booking.person_id))
@@ -125,6 +128,7 @@ def queue_digest(session: Session) -> None:
     local = now.astimezone(TZ)
     if local.hour not in DIGEST_HOURS:
         return
+    lock_bookings(session)
     waiting = session.exec(
         select(Booking, Person)
         .join(Person, col(Person.id) == col(Booking.person_id))

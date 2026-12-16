@@ -152,6 +152,7 @@ def test_unsafe_production_settings_are_refused():
         "cookie_secure": True,
         "smtp_host": "smtp.example",
         "email_reply_to": "prayer@site.example",
+        "email_from": "Healing Prayer <no-reply@mail.site.example>",
         "allowed_hosts": ["api.site.example"],
     }
     Settings.model_validate(safe)
@@ -163,6 +164,9 @@ def test_unsafe_production_settings_are_refused():
         {"smtp_host": None},
         {"smtp_security": "none"},
         {"email_reply_to": None},
+        {"email_reply_to": "prayer@example.com"},
+        {"email_from": "no-reply@example.com"},
+        {"encryption_key": "not-a-fernet-key"},
     ):
         with pytest.raises(ValidationError):
             Settings.model_validate(safe | unsafe)

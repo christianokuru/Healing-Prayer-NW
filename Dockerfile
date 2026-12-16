@@ -10,11 +10,16 @@ FROM node:24-slim AS build
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-# Baked into the pages at build time. The ministry's email, shown to visitors.
+# Baked into the pages at build time: the ministry's email, shown to visitors, and the
+# site's public address (canonical links, sitemap, link previews). Both from .env.
 ARG NEXT_PUBLIC_CONTACT_EMAIL
+ARG NEXT_PUBLIC_SITE_URL
 ENV NEXT_PUBLIC_CONTACT_EMAIL=$NEXT_PUBLIC_CONTACT_EMAIL \
+    NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
     NEXT_TELEMETRY_DISABLED=1
-RUN test -n "$NEXT_PUBLIC_CONTACT_EMAIL" || (echo "Set NEXT_PUBLIC_CONTACT_EMAIL in .env" && exit 1)
+RUN case "$NEXT_PUBLIC_CONTACT_EMAIL" in ""|*@example.com) \
+      echo "Set NEXT_PUBLIC_CONTACT_EMAIL in .env to the real contact email" && exit 1;; esac \
+ && test -n "$NEXT_PUBLIC_SITE_URL" || (echo "Set NEXT_PUBLIC_SITE_URL in .env" && exit 1)
 RUN npm run build
 
 FROM node:24-slim AS run

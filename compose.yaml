@@ -3,7 +3,8 @@
 #   docker compose up -d                     only the database (for `npm run dev` + `uv run fastapi dev`)
 #   docker compose --profile app up -d --build   everything: database, API, email worker and website
 #
-# Local use only: production adds HTTPS (Caddy) and off-site backups on the VPS.
+# Settings come from .env next to this file (copy .env.example) and backend/.env.
+# On the VPS, Caddy in front adds HTTPS; set up off-site database backups too.
 
 name: healing-prayer-nw
 
@@ -20,9 +21,10 @@ x-backend: &backend
       required: true
   environment:
     # Inside Docker the database and API have their own names on the private network.
-    DATABASE_URL: postgresql+psycopg://hpn:hpn@db:5432/hpn
+    DATABASE_URL: postgresql+psycopg://hpn:${POSTGRES_PASSWORD:-hpn}@db:5432/hpn
     ALLOWED_HOSTS: '["api","localhost","127.0.0.1"]'
-    FRONTEND_URL: http://localhost:3000
+    # The site's public address: email links and the API's same-origin check use it.
+    FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
     # The API trusts X-Forwarded-For only from the website container (fixed address below).
     FORWARDED_ALLOW_IPS: 172.30.0.10
   depends_on:
@@ -35,7 +37,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: hpn
-      POSTGRES_PASSWORD: hpn
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hpn}
       POSTGRES_DB: hpn
     # Only this computer can reach it (for the backend run outside Docker, tests and DBeaver).
     ports:
@@ -80,6 +82,7 @@ services:
       args:
         # From .env next to this file (see .env.example).
         NEXT_PUBLIC_CONTACT_EMAIL: ${NEXT_PUBLIC_CONTACT_EMAIL:-}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-}
     profiles: [app]
     restart: unless-stopped
     environment:
@@ -98,8 +101,10 @@ networks:
   default:
     ipam:
       config:
-        # Fixed, so the API can trust the website container's address alone.
+        # Fixed, so the API can trust the website container's address alone. Docker
+        # hands out only .128 and up, so nothing else can ever take web's .10.
         - subnet: 172.30.0.0/24
+          ip_range: 172.30.0.128/25
 
 volumes:
   db-data:

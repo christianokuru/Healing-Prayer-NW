@@ -1,7 +1,9 @@
 from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import text
+from sqlmodel import select
 
+from app.models import OutboxEmail
 from app.schedule import slots_on
 from app.worker import queue_digest, queue_reminders, run_jobs, send_next
 from tests.conftest import (
@@ -82,6 +84,17 @@ def test_undo_only_while_the_email_is_unsent(grace, admin, db, time):
     check_error(response, 409, "invalid_state")
     assert "already gone" in response.json()["message"]
     assert status_of(grace, booking) == "declined"
+
+
+def test_undo_while_the_email_is_being_sent(grace, admin, db):
+    booking = confirmed(grace, admin)
+    # The worker holds the email while it sends it.
+    db.exec(select(OutboxEmail).where(OutboxEmail.kind == "decision").with_for_update())
+    response = act(admin, booking, "revert")
+    db.rollback()
+    check_error(response, 409, "invalid_state")
+    assert "being sent right now" in response.json()["message"]
+    assert act(admin, booking, "revert").json()["status"] == "pending"
 
 
 def test_decline_and_revert(grace, tom, admin, db):
@@ -338,10 +351,14 @@ def test_cancel_one_session(grace, tom, admin, db, time):
     check_error(admin.post(f"/admin/bookings/{later}/cancel"), 409, "invalid_state")
 
 
-def test_delete_person(grace, tom, admin, db):
+def test_delete_person(grace, tom, admin, db, time):
     first = confirmed(grace, admin)
     confirmed(grace, admin, DEC_10)
+    booked(grace, NOV_26)
     kept = booked(tom, index=1)
+    time.to(datetime(2026, 11, 24, 16, tzinfo=UTC))  # 9 am: the digest names her
+    queue_digest(db)
+    assert any("Grace" in m.body for m in mails(db, "janis@example.com"))
     people = {p["fullName"]: p["id"] for p in admin.get("/admin/people").json()}
     admin.post(
         "/admin/notes", json={"body": "About Grace", "personId": people["Grace"]}

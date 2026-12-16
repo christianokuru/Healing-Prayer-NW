@@ -5,7 +5,7 @@ node_modules
 .claude
 backend
 docs
-# Local settings and secrets: the mode is a build argument, API_URL comes from compose.
+# Local settings and secrets: public values are build arguments, API_URL comes from compose.
 .env*
 !.env.example
 *.tsbuildinfo

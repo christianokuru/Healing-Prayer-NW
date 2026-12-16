@@ -96,7 +96,7 @@ public/sw.js         Removes the old service worker (keep for a few months)
 - **Dependency inversion:** components call hooks → hooks call `useApi()` → an `Api` implementation. Tests can pass their own `Api` to `ApiProvider`.
 - **Data:** TanStack Query with optimistic updates for admin decisions and consistent invalidation.
 - **Rendering:** every route prerenders a static shell (Cache Components), and data streams in on the client, so navigation is instant.
-- **Errors:** every adapter throws `ApiError { code, message }`, which matches the agreed single error format.
+- **Errors:** the API client throws `ApiError { code, message }`, which matches the agreed single error format.
 
 ## How the frontend reaches the API
 
@@ -109,6 +109,11 @@ public/sw.js         Removes the old service worker (keep for a few months)
   `web` is published on `127.0.0.1:3000` only (Caddy reaches it there); `api` is never published. The API trusts
   `X-Forwarded-For` only from the `web` container's fixed address (`FORWARDED_ALLOW_IPS` in `compose.yaml`), so
   the rate limits see each visitor separately and nobody else can fake an IP.
+  The compose network uses `172.30.0.0/24`; if another network on the VPS already uses it, change the subnet,
+  `ip_range`, `web`'s address and `FORWARDED_ALLOW_IPS` together.
+- **On the VPS**, set `FRONTEND_URL` and `NEXT_PUBLIC_SITE_URL` (the real https address), `POSTGRES_PASSWORD` and
+  `NEXT_PUBLIC_CONTACT_EMAIL` in `.env`, and `ENVIRONMENT=production` with real SMTP settings in `backend/.env`.
+  The database is published on `127.0.0.1:5433` for local tools; keep the VPS firewall closed to it.
 - The booking page re-checks free times every 10 seconds (`SCHEDULE.slotPollSeconds`) using the API's ETag,
   so unchanged answers cost almost nothing. If someone else takes the chosen time, the visitor is told kindly
   and keeps what they typed.

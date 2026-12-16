@@ -337,7 +337,8 @@ const GUIDES: Guide[] = [
         <p>
           If you can&apos;t meet one person but the rest of the evening goes ahead, click the Thursday in the Calendar
           and choose <strong>Cancel this session</strong> under their name. You can add a personal message. They are
-          emailed straight away with a link to choose another time, and their time opens for others to book.
+          emailed straight away with a link to choose another time, and their time opens for others to book. If you
+          approved them only a few seconds earlier, the confirmation is held back and they get just the cancellation.
         </p>
       </>
     ),

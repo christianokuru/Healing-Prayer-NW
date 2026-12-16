@@ -8,7 +8,7 @@ Needs [uv](https://docs.astral.sh/uv/) and Docker. The database runs from the `c
 at the repository root (see the root README to run the whole site in Docker instead). From this folder:
 
 ```bash
-cp .env.example .env
+cp .env.example .env              # then fill in SECRET_KEY and ENCRYPTION_KEY (commands inside)
 docker compose -f ../compose.yaml up -d --wait   # database only, on 127.0.0.1:5433
 uv sync
 uv run alembic upgrade head
@@ -36,7 +36,7 @@ Every time, in three terminals (plus `scripts/local-db.sh start` after a reboot)
 ```bash
 uv run fastapi dev                # backend/   API on :8000
 uv run python -m app.worker       # backend/   emails, printed here
-npm run dev                       # repo root  website on :3000 (live mode, see the root README)
+npm run dev                       # repo root  website on :3000 (see the root README)
 ```
 
 Stop the database with `scripts/local-db.sh stop`.
@@ -149,8 +149,9 @@ app/emails.py   queues emails      app/worker.py   sends them, daily jobs
   ministry's inbox, so visitors' replies reach a person), a random `SECRET_KEY` and an
   `ENCRYPTION_KEY`.
 - **Keep a copy of `ENCRYPTION_KEY` somewhere safe, apart from the database backups.** Without
-  it, prayer points and notes can't be read, even from a backup. To rotate it, set
-  `ENCRYPTION_KEY=new,old`: old rows still read and new writes use the new key.
+  it, prayer points and notes can't be read, even from a backup. To rotate it: set
+  `ENCRYPTION_KEY=new,old` and restart (old rows still read, new writes use the new key), run
+  `python -m app.rotate_key` to re-encrypt the old rows, then set `ENCRYPTION_KEY=new`.
 - `uv run alembic upgrade head`, then `uv run fastapi run` and `uv run python -m app.worker`.
 - Create the admin with `uv run python -m app.seed --admin`.
 - Rate limits use the client IP. The Next.js `/api` bridge forwards `X-Forwarded-For`; set

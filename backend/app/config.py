@@ -57,6 +57,9 @@ class Settings(BaseSettings):
                 raise ValueError("SMTP_HOST is required in production")
             if not self.email_reply_to:
                 raise ValueError("EMAIL_REPLY_TO is required in production")
+            for name in ("email_from", "email_reply_to"):
+                if "@example.com" in (getattr(self, name) or "").lower():
+                    raise ValueError(f"{name.upper()} still has its example value")
             if self.smtp_security == "none":
                 raise ValueError("SMTP_SECURITY must be starttls or ssl in production")
         self.frontend_url = self.frontend_url.rstrip("/")

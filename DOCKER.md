@@ -18,6 +18,23 @@ cd ~/Desktop/Web-Dev/Next/healing-prayer-northwest
 - **compose.yaml**: the list of containers and how they connect. `docker compose` reads it.
 - **`--profile app`**: means "the whole site". Without it, only the database starts.
 
+## The first time only: settings
+
+The site needs two settings files. They hold secrets, so they are never saved in git.
+
+```bash
+cp .env.example .env
+cp backend/.env.example backend/.env
+```
+
+1. In `.env`, set `NEXT_PUBLIC_CONTACT_EMAIL` to the real contact email (the build refuses the
+   `example.com` one). Keep the other lines as they are on your own computer.
+2. In `backend/.env`, fill in `SECRET_KEY` and `ENCRYPTION_KEY`. Each line above them in the file
+   shows the command that makes one. **Keep a copy of `ENCRYPTION_KEY` somewhere safe**: without
+   it, prayer points and notes can never be read again.
+3. If you already ran the site before this change, run `docker compose --profile app down` once
+   so the network is recreated with its new settings (your data is kept).
+
 ## Start the whole site
 
 ```bash
@@ -103,7 +120,8 @@ docker compose --profile app down -v
 docker compose --profile app up -d
 ```
 
-`-v` removes the volume. On the next start, the tables and the demo login are created again.
+`-v` removes the volume. On the next start, the tables are created again, and the demo login
+too when `backend/.env` has `ENVIRONMENT=development`.
 
 ## Everyday coding (faster)
 

@@ -7,8 +7,8 @@ import uuid
 from datetime import datetime
 
 from sqlalchemy import func
-from sqlalchemy.exc import IntegrityError
-from sqlmodel import Session, col, delete, or_, select
+from sqlalchemy.exc import IntegrityError, OperationalError
+from sqlmodel import Session, and_, col, delete, or_, select
 
 from app import clock, emails
 from app.errors import AppError, ErrorCode
@@ -48,7 +48,7 @@ from app.security import booking_id_from_token, manage_token
 _LOCK_ID = 4_158_201
 
 
-def _lock(session: Session) -> None:
+def lock_bookings(session: Session) -> None:
     """Run booking changes one at a time until commit.
 
     There are four slots a week, so one lock is simpler than several and cannot
@@ -199,7 +199,7 @@ def availability(session: Session) -> list[ThursdayAvailability]:
 
 
 def create(session: Session, data: BookingCreate) -> CreatedBooking:
-    _lock(session)
+    lock_bookings(session)
     person = _find_person(session, data.email)
     _check_requestable(session, person, data.slot_start)
     now = clock.utcnow()
@@ -248,7 +248,7 @@ def get_managed(session: Session, token: str) -> ManagedBooking:
 
 
 def cancel(session: Session, token: str) -> ManagedBooking:
-    _lock(session)
+    lock_bookings(session)
     booking, person = _by_token(session, token)
     if booking.status not in ACTIVE:
         raise AppError(ErrorCode.invalid_state, "This booking can't be cancelled.")
@@ -260,7 +260,7 @@ def cancel(session: Session, token: str) -> ManagedBooking:
 
 
 def late_notice(session: Session, token: str, message: str | None) -> ManagedBooking:
-    _lock(session)
+    lock_bookings(session)
     booking, person = _by_token(session, token)
     now = clock.utcnow()
     if booking.status not in ACTIVE or not now < booking.slot_start < now + NOTICE:
@@ -287,7 +287,7 @@ def _pending_future(session: Session, booking_id: uuid.UUID) -> Booking:
 
 
 def approve(session: Session, booking_id: uuid.UUID, zoom_link: str | None) -> Booking:
-    _lock(session)
+    lock_bookings(session)
     booking = _pending_future(session, booking_id)
     if booking.mode is Mode.online:
         if not zoom_link:
@@ -299,7 +299,7 @@ def approve(session: Session, booking_id: uuid.UUID, zoom_link: str | None) -> B
 
 
 def decline(session: Session, booking_id: uuid.UUID, message: str | None) -> Booking:
-    _lock(session)
+    lock_bookings(session)
     booking = _pending_future(session, booking_id)
     _set_status(session, booking, BookingStatus.declined)
     booking.decline_message = message or None
@@ -309,7 +309,7 @@ def decline(session: Session, booking_id: uuid.UUID, message: str | None) -> Boo
 
 def revert(session: Session, booking_id: uuid.UUID) -> Booking:
     """Undo an approval or decline, back to pending, while the session is ahead."""
-    _lock(session)
+    lock_bookings(session)
     booking = _get(session, booking_id)
     if (
         booking.status not in (BookingStatus.confirmed, BookingStatus.declined)
@@ -318,15 +318,23 @@ def revert(session: Session, booking_id: uuid.UUID) -> Booking:
         raise AppError(ErrorCode.invalid_state, "This decision can't be undone.")
     # Only while the decision email is still waiting. Lock it, so the worker
     # can't send it meanwhile; if the worker holds it, it is being sent now.
-    unsent = session.exec(
-        select(OutboxEmail.id)
-        .where(
-            OutboxEmail.booking_id == booking.id,
-            OutboxEmail.kind == EmailKind.decision,
-            col(OutboxEmail.sent_at).is_(None),
-        )
-        .with_for_update(skip_locked=True)
-    ).first()
+    try:
+        unsent = session.exec(
+            select(OutboxEmail.id)
+            .where(
+                OutboxEmail.booking_id == booking.id,
+                OutboxEmail.kind == EmailKind.decision,
+                col(OutboxEmail.sent_at).is_(None),
+            )
+            .with_for_update(nowait=True)
+        ).first()
+    except OperationalError:
+        session.rollback()
+        raise AppError(
+            ErrorCode.invalid_state,
+            "The email is being sent right now, so this can't be undone. "
+            "You can contact them directly.",
+        ) from None
     if unsent is None:
         raise AppError(
             ErrorCode.invalid_state,
@@ -355,7 +363,7 @@ def cancel_session(
     session: Session, booking_id: uuid.UUID, message: str | None
 ) -> Booking:
     """Cancel one approved session (not the whole Thursday) and tell the visitor."""
-    _lock(session)
+    lock_bookings(session)
     booking = _get(session, booking_id)
     if (
         booking.status is not BookingStatus.confirmed
@@ -378,7 +386,7 @@ def set_attendance(
     Allowed from the moment an approved session starts, and can be corrected later.
     No email is sent: the minister writes to people herself (see `follow_up`).
     """
-    _lock(session)
+    lock_bookings(session)
     booking = _get(session, booking_id)
     if booking.status not in ATTENDANCE or booking.slot_start > clock.utcnow():
         raise AppError(
@@ -423,7 +431,7 @@ def block_date(
 ) -> tuple[BlockedDate, int]:
     if day.weekday() != THURSDAY:
         raise AppError(ErrorCode.validation, "Please choose a Thursday.")
-    _lock(session)
+    lock_bookings(session)
     if session.get(BlockedDate, day):
         raise AppError(ErrorCode.invalid_state, "That Thursday is already cancelled.")
     blocked = BlockedDate(date=day, reason=reason or None)
@@ -447,7 +455,7 @@ def block_date(
 
 
 def unblock_date(session: Session, day: dt.date) -> None:
-    _lock(session)
+    lock_bookings(session)
     blocked = session.get(BlockedDate, day)
     if blocked is None:
         raise AppError(ErrorCode.not_found)
@@ -462,7 +470,7 @@ def delete_person(session: Session, person_id: uuid.UUID) -> None:
     """Erase someone completely, at their request: their details, every booking,
     the minister's notes about them, and every email to or about them.
     """
-    _lock(session)
+    lock_bookings(session)
     person = session.get(Person, person_id)
     if person is None:
         raise AppError(ErrorCode.not_found, "We couldn't find that person.")
@@ -472,6 +480,12 @@ def delete_person(session: Session, person_id: uuid.UUID) -> None:
             or_(
                 col(OutboxEmail.booking_id).in_(their_bookings),
                 col(OutboxEmail.recipient) == person.email,
+                # The admin's waiting-requests digest may list their name. The
+                # next daily run queues a fresh one without them.
+                and_(
+                    col(OutboxEmail.dedupe_key).startswith("digest:"),
+                    col(OutboxEmail.sent_at).is_(None),
+                ),
             )
         )
     )

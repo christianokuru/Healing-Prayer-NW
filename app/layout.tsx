@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next"
 import { Inter, Newsreader } from "next/font/google"
 
 import { AppProviders } from "@/components/providers/app-providers"
+import { isDemoApi } from "@/lib/config/demo"
 import { MINISTRY } from "@/lib/config/ministry"
 import { SHARE_IMAGE, SITE_DESCRIPTION, SITE_URL } from "@/lib/seo"
 
@@ -58,6 +59,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-CA" className={`${inter.variable} ${newsreader.variable} h-full`}>
       <body className="min-h-full">
+        {isDemoApi && (
+          <p className="bg-[#3a4f66] px-4 py-1.5 text-center text-[0.8125rem] text-white">
+            Preview with sample data. Nothing you enter is saved online and no emails are sent.
+          </p>
+        )}
         <AppProviders>{children}</AppProviders>
       </body>
     </html>

@@ -1,5 +1,7 @@
 import type { NextConfig } from "next"
 
+import { isDemoApi } from "./lib/config/demo"
+
 const isDev = process.env.NODE_ENV !== "production"
 
 /**
@@ -37,6 +39,8 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   poweredByHeader: false,
   turbopack: {
+    // Demo builds swap in the browser mock; normal builds never bundle demo data or logins.
+    resolveAlias: isDemoApi ? { "@/lib/api/adapter": "./lib/api/adapter/mock.ts" } : {},
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],

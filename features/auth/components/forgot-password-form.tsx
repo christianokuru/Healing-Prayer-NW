@@ -9,6 +9,7 @@ import { useForm } from "react-hook-form"
 import { FormError, TextField } from "@/components/forms/field"
 import { SubmitButton } from "@/components/forms/submit-button"
 import { Button } from "@/components/ui/button"
+import { isDemoApi } from "@/lib/api"
 import { errorMessage } from "@/lib/api/errors"
 
 import { useRequestPasswordReset } from "../hooks"
@@ -39,6 +40,16 @@ export function ForgotPasswordForm() {
             </>
           }
         />
+        {isDemoApi && (
+          <Button
+            nativeButton={false}
+            render={<Link href={`/reset-password?token=${encodeURIComponent(`reset-${sentTo}`)}`} />}
+            size="lg"
+            className="mb-3 w-full"
+          >
+            Open the reset link (demo)
+          </Button>
+        )}
         <Button nativeButton={false} render={<Link href="/login" />} variant="outline" size="lg" className="w-full">
           Back to log in
         </Button>

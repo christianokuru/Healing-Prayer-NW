@@ -48,6 +48,17 @@ While the full stack is up, don't also run `npm run dev` or `uv run fastapi dev`
 
 `NEXT_PUBLIC_*` values are read at build time, so rebuild after changing them.
 
+### Demo preview (no backend, e.g. a free Vercel link)
+
+Build with `NEXT_PUBLIC_API_MODE=demo` and the site runs on sample data kept in each
+visitor's browser: no database, no API, no emails. A banner says so, search engines are
+told to stay away, and the login page fills in the demo minister account
+(`janis@example.com` / `admin-demo-1`). "Reset demo data" is in the account menu.
+
+On Vercel: import the repo, set `NEXT_PUBLIC_API_MODE=demo` and `NEXT_PUBLIC_CONTACT_EMAIL`
+in the project's environment variables, and deploy. Normal builds never include the demo,
+and the Docker build always uses the real API.
+
 ## What's built
 
 - **Public booking** (`/`): Thursday → time → details (name, email, phone, prayer points, optional
